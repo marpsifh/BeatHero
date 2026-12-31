@@ -1,0 +1,54 @@
+<div id="ved" class="hidden">
+  <div class="vtb top">
+    <b>Video beat map</b>
+    <span class="bg"><button id="vePrevV" title="Previous video">&#9664; Prev</button><select id="veSel" title="Choose the video to map"></select><button id="veNextV" title="Next video">Next &#9654;</button></span>
+    <button id="veNextU" title="Go to the next video that has fewer than 3 marks">Next unmapped &#9654;&#9654;</button>
+    <span class="bg"><button id="veUndo" title="Ctrl+Z">&#8630; Undo</button><button id="veRedo" title="Ctrl+Y">Redo &#8631;</button></span>
+    <span id="veSave" title="Your marks are stored in this browser as you edit"></span><span class="sp"></span>
+    <button id="veDelMap" class="danger" title="Remove all marks and the in/out points of this video (Undo brings them back)">Delete map</button><button id="veHelp" title="Help for this editor" data-help="video">? Help</button><button id="veClose" title="Esc">Close</button>
+  </div>
+  <div class="vtb vgs">
+    <span class="grp"><span class="gl">Playback</span>
+      <button id="vePlay" title="Space">&#9654; Play</button>
+      <span id="veTime" class="t" title="Playhead / length of the clip">0:00.00 / 0:00.00</span>
+      <label>Speed <select id="veSpeed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option></select></label>
+      <span class="bg"><button id="veStepB" title="Left arrow (Shift = 10 frames)">&#9664; frame</button><button id="veStepF" title="Right arrow (Shift = 10 frames)">frame &#9654;</button></span>
+    </span>
+    <span class="grp"><span class="gl">Marks <small>moments that should land on a beat</small></span>
+      <button id="veMark" title="M or Enter">&#9670; Mark here <kbd>M</kbd></button><button id="veDelSel" title="Delete or Backspace">Delete mark <kbd>Del</kbd></button><button id="veClear">Clear all</button>
+      <label><input type="checkbox" id="veSnapF" checked> Snap to frames</label>
+      <label title="Frame rate of this video, used for frame stepping and for snapping to frames">fps <select id="veFps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+      <label title="Play a short click while previewing here, each time the playhead passes a mark"><input type="checkbox" id="veClickChk"> Hear a click on marks</label>
+    </span>
+    <span class="grp"><span class="gl">Adjust marks</span>
+      <span class="bg">Jump <button id="veMkPrev" title="Jump to the mark before and select it (&uarr;)">&#9664;</button><button id="veMkNext" title="Jump to the mark after and select it (&darr;)">&#9654;</button></span>
+      <span class="bg">Nudge <button id="veNudgeB" title="Move the selected mark one frame earlier ( , )">&#9664;</button><button id="veNudgeF" title="Move the selected mark one frame later ( . )">&#9654;</button></span>
+      <span class="bg">Move all <button id="veAllB" title="Move every mark one frame earlier (Shift and , )">&#9664;</button><button id="veAllF" title="Move every mark one frame later (Shift and . )">&#9654;</button></span>
+    </span>
+    <span class="grp"><span class="gl">Repeats <small>play a part of the clip several times</small></span>
+      <button id="veRepAdd" title="Repeat from the selected mark to the next mark. Select a mark first (click it), or Shift+drag from one mark to another on the Marks lane to choose a longer part. Your repeats are listed under the video.">&#8635; Repeat selected mark &rarr; next</button>
+      <label title="While playing here, repeat the parts as they will repeat in the song"><input type="checkbox" id="veRepPrev" checked> Preview repeats</label>
+    </span>
+    <span class="grp"><span class="gl">Use in the song</span>
+      <button id="veIn" title="I">Set in <kbd>I</kbd></button><button id="veOut" title="O">Set out <kbd>O</kbd></button><button id="veIO" title="Clear the in and out points">Clear in/out</button>
+      <label>Marks land on <select id="veLand"><option value="grid">song grid beats</option><option value="hits">song pattern hits</option></select></label>
+    </span>
+    <button id="veAutoBtn" class="vauto" aria-expanded="false" title="Find the marks by itself: from the clip's sound, or as a regular grid">Automatic marks &#9662;</button>
+    <span class="grp" id="veAutoGrp"><span class="gl">Automatic marks</span>
+      <label><span id="veBpmL">BPM</span> <input type="number" id="veBpm" step="0.01" min="20" max="400" title="When the clip has marks this is measured from them. Change it and press Generate to replace the marks by a regular grid."></label>
+      <label>First mark <input type="number" id="veFirst" step="0.01" min="0"> s</label>
+      <button id="veGen" title="Replace all marks by a regular grid from this BPM and first mark (Undo brings the old marks back)">Generate regular marks</button>
+      <button id="veDetect" title="Decode the video's audio track and detect beats (also shows its waveform)">Detect from audio</button>
+    </span>
+  </div>
+  <div id="veStage"><video id="veV" muted playsinline preload="auto"></video><span id="veInfo"></span></div>
+  <div id="veStrip">
+    <span class="sl">Repeats</span><span id="veRepList"></span>
+    <span class="sp"></span>
+    <span id="veHover" class="t"></span>
+    <span class="bg">Zoom <button id="veZoomOut" title="Zoom out (Ctrl + mouse wheel)">&minus;</button><button id="veZoomIn" title="Zoom in (Ctrl + mouse wheel)">+</button><button id="veFit" title="Show the whole clip">Fit</button></span>
+  </div>
+  <canvas id="veCv"></canvas>
+  <details class="edhelp"><summary>Mouse &amp; keyboard help</summary><div class="hint" style="padding:0 0 5px"><kbd>Space</kbd> play &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> step a frame (Shift = 10) &middot; <kbd>&uarr;</kbd><kbd>&darr;</kbd> previous / next mark &middot; <kbd>,</kbd><kbd>.</kbd> nudge the selected mark (Shift = move all) &middot; <kbd>M</kbd>/<kbd>Enter</kbd> mark at the playhead &middot; <kbd>I</kbd>/<kbd>O</kbd> in/out points &middot; Ruler/waveform: click to seek &middot; Marks lane: click to add, drag to move, right-click to delete, Shift+drag from one mark to another to make that part repeat &middot; wheel scrolls, Ctrl+wheel (or the Zoom buttons) zooms, middle-drag or Alt+drag pans, <i>Fit</i> shows the whole clip. Marks are the moments in the clip that should land on a song beat; only clips with at least 3 marks are warped.</div></details>
+</div>
+

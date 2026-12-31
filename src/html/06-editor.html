@@ -1,0 +1,193 @@
+<div id="ed">
+  <div id="edHead">
+    <div id="edHeadL">
+      <div class="tb top">
+        <b>Beat map editor</b>
+        <span class="bg"><button id="edZo" title="Zoom out (Ctrl + mouse wheel)">&minus;</button><button id="edZi" title="Zoom in (Ctrl + mouse wheel)">+</button><button id="edFit" title="Show the whole song">Fit</button></span>
+        <label title="Keep the playhead in view while the song plays"><input type="checkbox" id="edFollow" checked autocomplete="off"> Follow</label>
+        <label title="Placed things snap to this part of a beat">Snap <select id="edSnap" autocomplete="off"><option value="0">Off</option><option value="1">1 beat</option><option value="2" selected>1/2 beat</option><option value="4">1/4 beat</option><option value="3">1/3 beat</option><option value="6">1/6 beat</option></select></label>
+        <span class="bg"><button id="edUndo" title="Ctrl+Z">&#8630; Undo</button><button id="edRedo" title="Ctrl+Y">Redo &#8631;</button></span>
+        <span class="bg"><button id="edLoop" title="Loop a part of the song while you work. Shift+drag on the ruler or the waveform to choose it (it snaps to bars), or press this to loop the bar at the playhead.">&#10227; Loop</button><button id="edLoopA" title="Start the loop at the playhead">A</button><button id="edLoopB" title="End the loop at the playhead">B</button><button id="edLoopX" title="Remove the loop" disabled>&#10005;</button></span>
+        <span class="sp"></span>
+        <button id="edHelp" title="Help for this editor" data-help="editor">? Help</button><button id="edClose" title="Close the editor (E)">Close</button>
+      </div>
+      <div id="edTransport"></div>
+      <div class="tabrow">
+        <div class="tabs" id="edTabs">
+          <button data-tab="grid" class="on" title="Lanes: waveform, patterns, hits, beats">&#9835; Beat grid</button>
+          <button data-tab="cuts" title="Lanes: Cuts, Groups, Looks, Video speed, Transitions">&#9986; Cuts &amp; look</button>
+          <button data-tab="clips" title="Lane: Clips">&#9638; Clips</button>
+          <button data-tab="cd" title="Lane: Countdown">&#9201; Countdown</button>
+          <button data-tab="cue" title="Lane: Cues">&#10022; Cues</button>
+        </div>
+        <span class="sp"></span>
+        <span id="edInfo" title="The time and beat under the mouse"></span><span id="edSave" title="Everything you change is stored in this browser as you edit"></span>
+        <label class="prevchk" title="A small live picture of the video, with its look and the cue text"><input type="checkbox" id="edPrevOn" checked> Preview</label>
+        <button id="edTools" class="toolsbtn" aria-expanded="true" title="Show or hide the tools above the timeline, to give the timeline and the video more room">Tools &#9662;</button>
+      </div>
+    </div>
+    <canvas id="edPrev" title="Live preview: the picture, its look, the background and the cue text. The beat bar is not shown here."></canvas>
+  </div>
+  <div id="edPanes">
+    <div class="pane" data-pane="grid">
+      <div class="tb">
+        <span class="grp"><span class="gl">Tempo</span>
+          <label>BPM <input type="number" id="edBpm" step="0.01" min="30" max="300"></label>
+          <label>First beat <input type="number" id="edOff" step="0.005" min="0"> s</label>
+          <label>Beats/bar <select id="edBar"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          <button id="edSteady" title="Replace the grid by a perfectly regular one (least-squares fit)">Steady grid</button>
+          <button id="edDown" title="Make the beat nearest the playhead the start of a bar">Downbeat here</button>
+        </span>
+        <span class="grp"><span class="gl">Taps</span>
+          <label>Click <select id="edClick" autocomplete="off"><option value="off">off</option><option value="beats">on beats</option><option value="hits">on hits</option></select></label>
+          <button id="edRec" title="While playing, press Enter to drop a hit at the playhead (snapped)">&#9679; Record taps</button>
+        </span>
+        <span class="grp"><span class="gl">Hit pattern <small>(paint on the Pattern lane, keys 1&ndash;0)</small></span><span id="edPal"></span></span>
+        <div class="tip">Pattern lane: drag to paint bars (Shift+drag: single beats), right-click to clear &middot; Hit lane: click to add or remove a hit &middot; Beat lane: drag a tick to shift a beat, double-click for a bar start</div>
+      </div>
+    </div>
+    <div class="pane" data-pane="cuts" style="display:none">
+      <div class="tb sty">
+        <span class="grp"><span class="gl">Cut length <small>(paint on the Cuts lane)</small></span>
+          <label><select id="edCut" title="Paint clip lengths over bars in the Cuts lane"><option value="1">1 beat</option><option value="2">2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option><option value="6">6 beats</option><option value="8" selected>8 beats</option><option value="16">16 beats</option><option value="32">32 beats</option><option value="0">Play through</option></select></label>
+          <button id="edAuto" title="Fill the Cuts lane from the song's energy: slow cuts in quiet parts, fast cuts in loud ones">Auto-arrange cuts</button>
+          <select id="edAutoLv" title="How busy the cuts get"><option value="calm">calm</option><option value="normal" selected>normal</option><option value="wild">frantic</option></select>
+        </span>
+        <span class="grp"><span class="gl">Paint over the song <small>(Groups, Looks, Video speed and Transitions lanes)</small></span>
+          <label>Clips from <select id="edGrp" title="Group painted in the Groups lane"></select></label>
+          <label>Look <select id="edLook" title="Look painted in the Looks lane"></select></label>
+          <label>Cut transition <select id="edTrP" title="Transition painted in the Transitions lane: every cut in the painted bars changes over this way"></select></label>
+          <label>Video speed <select id="edSpd" title="Speed painted in the Video speed lane: clips with a beat map follow their own beats there, faster or slower than the song's"><option value="0.25">&frac14;&times;</option><option value="0.5">&frac12;&times;</option><option value="0.75">&frac34;&times;</option><option value="1.5">1.5&times;</option><option value="2" selected>2&times;</option><option value="3">3&times;</option><option value="4">4&times;</option></select></label>
+        </span>
+        <span class="grp"><span class="gl">Whole song</span>
+          <label>Transition <select id="edTrans" title="How each cut changes over, everywhere in this song (Transition cues and the Transitions lane override it)"></select></label>
+          <label>Background <select id="edBg" style="max-width:220px" title="What shows behind the clips in this song. Background cues change it along the way."></select></label>
+          <label>Clip size <select id="edCsz" title="How big the clips are in this song. Clip size cues change it along the way."></select></label>
+          <label>Position <select id="edCpos" title="Where the clips sit in this song, when they are smaller than the screen"></select></label>
+        </span>
+        <span id="edStyInfo"></span>
+        <div class="tip">Cuts lane: drag to paint how long clips play &middot; Groups, Looks, Video speed and Transitions lanes: drag to paint the chosen value &middot; a drag paints whole bars, Shift+drag single beats, right-click clears</div>
+      </div>
+    </div>
+    <div class="pane" data-pane="clips" style="display:none">
+      <div class="tb">
+        <span class="grp"><span class="gl">This song</span>
+          <label title="Off: the clips are picked again every time the song plays, and for every export. On: the clips are picked once, and the song keeps them on screen and in exported videos. Off and on again picks new ones."><input type="checkbox" id="edOrd"> Fixed clip order</label>
+          <span id="edOrdN" class="hint" style="margin:0"></span>
+        </span>
+        <span class="grp" id="ordSelBox" style="display:none"><span class="gl">Selected cut</span>
+          <span id="ordWhere"></span>
+          <button id="ordPrev" title="Swap this clip with the one before it">&#8646; Previous</button><button id="ordNext" title="Swap this clip with the one after it">Next &#8646;</button>
+          <button id="ordOther" title="Another clip at random (or right-click the cut)">Another clip</button>
+          <span id="ordMsg" class="hint" style="margin:0;color:#fc9"></span>
+        </span>
+        <span class="grp" id="ordPick" style="display:none;flex-basis:100%"><span class="gl">Choose its clip</span>
+          <span id="ordFind"><input type="text" id="ordQ" placeholder="Find a clip or tag" autocomplete="off"><span id="ordMore" class="hint" style="margin:0"></span></span>
+          <div id="ordList"></div>
+        </span>
+        <div class="tip" id="ordTip" style="display:none">Clips lane: click a cut to choose its clip &middot; drag it onto another cut to swap the two &middot; right-click for another clip &middot; double-click to go there &middot; a white edge marks clips you chose, a dashed red frame a stand-in for a clip that is not loaded</div>
+      </div>
+    </div>
+    <div class="pane" data-pane="cd" style="display:none">
+      <div class="tb cd">
+        <span class="grp"><span class="gl">When</span>
+          <label><input type="checkbox" id="cdOn"> Show countdown</label>
+          <label>lands on bar <input type="number" id="cdBar" min="1" step="1"> beat <input type="number" id="cdBeat" min="1" max="7" step="1"></label>
+          <button id="cdHere" title="Use the beat nearest the playhead">Use playhead</button>
+        </span>
+        <span class="grp"><span class="gl">Counting</span>
+          <label><select id="cdMode"><option value="count">in beats</option><option value="secs">in seconds (not tied to the beats)</option><option value="time">as a running timer</option></select></label>
+          <label>from <input type="number" id="cdLen" min="1" max="99" step="1"> <span id="cdUnit">numbers</span></label>
+          <select id="cdStep"><option value="1">every beat</option><option value="2">every 2 beats</option><option value="bar">every bar</option></select>
+          <label><input type="checkbox" id="cdZero"> Show the 0</label>
+        </span>
+        <span class="grp"><span class="gl">Message at 0</span>
+          <label><input type="text" id="cdText" maxlength="120" placeholder="e.g. GO!"></label>
+          <label>lasts <input type="number" id="cdDur" min="0.25" max="512" step="0.25"> <select id="cdDurU"><option value="b">beats</option><option value="s">seconds</option></select></label>
+        </span>
+        <span class="grp"><span class="gl">Look &amp; defaults</span>
+          <button id="cdStyle" title="Font, size, colors and animation">Style&hellip;</button>
+          <button id="cdMkDef" title="Songs without their own countdown settings will start from this one's properties and style">Make default</button>
+          <button id="cdUseDef" title="Reset this song's countdown properties and style to the default">Use default</button>
+          <button id="cdPrev" title="Jump to just before the countdown and play">&#9654; Play it</button>
+        </span>
+        <span id="cdInfo"></span>
+        <div class="tip">Countdown lane: click or drag to put the 0 on a beat, right-click to switch it off</div>
+      </div>
+    </div>
+    <div class="pane" data-pane="cue" style="display:none">
+      <div class="tb cue">
+        <span id="cueSelBox" style="display:none" class="grp"><span class="gl">Selected cue <small>(right-click it in the lane, or Delete)</small></span>
+          <label><select id="cueT2"></select></label>
+          <label id="cueAtL">at bar <input type="number" id="cueBar" min="1" step="1" style="width:56px"> beat <input type="number" id="cueBt" min="1" step="0.25" style="width:60px"> <button id="cueNL" title="Move one snap step earlier">&#9664;</button><button id="cueNR" title="Move one snap step later">&#9654;</button></label>
+          <label id="cueVidL">Clip <select id="cueVid" style="max-width:220px"></select></label>
+          <label id="cueBeatsL">plays for <input type="number" id="cueBeats" min="1" max="512" step="1"> beats</label>
+          <label id="cueFromL">start at <input type="number" id="cueFrom" min="0" step="0.1" placeholder="auto" style="width:64px"> s</label>
+          <label id="cueTextL"><span id="cueTextN">Text</span> <input type="text" id="cueText" maxlength="120"></label>
+          <label id="cueDurL">lasts <input type="number" id="cueDur" min="0.1" max="512" step="0.25"> <select id="cueDurU"><option value="b">beats</option><option value="s">seconds</option></select></label>
+          <label id="cueColL">Color <input type="color" id="cueCol"></label>
+          <label id="cueAmtL"><span id="cueAmtN">Strength</span> <input type="range" id="cueAmt" min="0.05" max="1" step="0.05" style="width:90px"></label>
+          <label id="cueRateL">Flashes <select id="cueRate"><option value="0.5">every 2 beats</option><option value="1">every beat</option><option value="2">2 per beat</option><option value="4">4 per beat</option></select></label>
+          <label id="cueLookL">Look <select id="cueLook"></select></label>
+          <span id="cueTrL" style="display:none;gap:5px 12px;align-items:center">
+            <label>Style <select id="cueTrK"><option value="fade">Fade</option><option value="zoom">Zoom out</option><option value="slide">Slide</option><option value="blur">Blur dissolve</option><option value="flash">Flash</option><option value="glitch">Glitch</option><option value="random">Random each cut</option><option value="none">None (hard cut)</option></select></label>
+            <label>length <input type="number" id="cueTrMs" min="40" max="600" step="10" placeholder="Settings" style="width:72px"> ms</label>
+            <label><input type="checkbox" id="cueTrOnce"> only a cut on this beat</label>
+          </span>
+          <span id="cuePicL" style="display:none;gap:5px 12px;align-items:center">
+            <label>Picture <select id="cuePic" style="max-width:200px"></select></label><label class="btn" title="Add a picture from your computer">Add&hellip;<input type="file" id="inCuePic" accept="image/*,.svg" hidden></label><span id="cuePicN" style="color:var(--acc);font-size:12px"></span>
+            <label>Size <input type="number" id="cuePicS" min="5" max="100" step="5" style="width:60px"> %</label>
+            <label>Position <select id="cuePicP"></select></label>
+            <label>fade <input type="number" id="cuePicF" min="0" max="30" step="0.1" style="width:60px"> s</label>
+          </span>
+          <span id="cueBgL" style="display:none;gap:5px 12px;align-items:center">
+            <label>Background <select id="cueBg" style="max-width:220px"></select></label>
+            <label><input type="checkbox" id="cueBgHide"> hide the clips</label>
+            <label>Transition <select id="cueBgK"><option value="fade">Fade</option><option value="zoom">Zoom out</option><option value="slide">Slide</option><option value="blur">Blur dissolve</option><option value="flash">Flash</option><option value="glitch">Glitch</option><option value="random">Random</option><option value="none">None (hard cut)</option></select></label>
+            <label>over <input type="number" id="cueBgB" min="0" max="64" step="0.5" style="width:60px"> beats</label>
+          </span>
+          <span id="cueSzL" style="display:none;gap:5px 12px;align-items:center">
+            <label>Size <select id="cueSz"></select></label>
+            <label>Position <select id="cueSzP"></select></label>
+            <label>over <input type="number" id="cueSzB" min="0" max="64" step="0.5" style="width:60px"> beats</label>
+          </span>
+          <label id="cueAudL">level <input type="number" id="cueLevel" min="0" max="100" step="5" style="width:56px"> % &nbsp;fade <input type="number" id="cueFade" min="0" max="30" step="0.5" style="width:56px"> s</label>
+          <span id="cueCdBox" style="display:inline-flex;gap:5px 12px;align-items:center">
+            <label>count from <input type="number" id="cueLen" min="1" max="99" step="1"></label>
+            <select id="cueMode"><option value="count">in beats</option><option value="secs">in seconds</option><option value="time">as a timer</option></select>
+            <select id="cueStep"><option value="1">every beat</option><option value="2">every 2 beats</option><option value="bar">every bar</option></select>
+            <label><input type="checkbox" id="cueZero"> Show the 0</label>
+          </span>
+          <button id="cueStyBtn" style="display:none" aria-expanded="false" title="Font, size, color, effect, animation and position of this message">Text style &#9662;</button>
+          <button id="cueDel" title="Delete (or right-click the cue)">Delete</button>
+        </span>
+        <span id="cueStyBox" class="grp" style="display:none"><span class="gl">Text style <small>(empty = the Message style of the Countdown style panel)</small></span>
+          <label>Font <select id="cueFont"><option value="">Default</option><option value="sans">Sans</option><option value="impact">Impact</option><option value="mono">Monospace</option><option value="serif">Serif</option><option value="script">Script</option></select></label>
+          <label>Size <input type="number" id="cueSize" min="2" max="24" step="0.5" placeholder="auto" style="width:60px"> %</label>
+          <label>Color <input type="color" id="cueTxtCol"></label>
+          <label>Effect <select id="cueFx"><option value="">Default</option><option value="none">None</option><option value="shadow">Drop shadow</option><option value="outline">Outline</option><option value="glow">Glow</option></select> <input type="color" id="cueFxc" title="Outline / glow color"></label>
+          <label>Animation <select id="cueAnim" style="max-width:150px"></select></label>
+          <label>Position <select id="cueTPos"><option value="auto">Auto (like the countdown)</option><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
+          <label><input type="checkbox" id="cueCaps"> CAPS</label>
+          <button id="cueStyReset" title="Back to the default Message style">Default style</button>
+        </span>
+        <span class="grp"><span class="gl">Add a cue <small>(or click the Cues lane)</small></span>
+          <label><select id="cueType"></select></label>
+          <button id="cueAdd" title="Add a cue of this type at the playhead (or click the Cues lane)">+ At playhead</button>
+        </span>
+        <span class="grp"><span class="gl">Several cues <small id="cueSelN">(Ctrl/Shift + click adds)</small></span>
+          <button id="cueCopy" title="Copy the selected cues (Ctrl+C)">Copy</button><button id="cuePaste" title="Paste at the playhead, keeping their spacing (Ctrl+V)">Paste</button><button id="cueDup" title="Copy the selected cues one bar (or more, to clear them) later (Ctrl+D)">Duplicate</button><button id="cueAll" title="Select every cue in the lane (Ctrl+A)">Select all</button><button id="cueNone" title="Keep only the main selected cue">Only one</button>
+        </span>
+        <span class="grp"><span class="gl">Templates <small>(saved cues, with their spacing)</small></span>
+          <select id="tplSel" style="max-width:170px"></select><button id="tplIns" title="Add the template's cues starting at the playhead">Add at playhead</button><button id="tplSave" title="Save the selected cues as a template">Save selection&hellip;</button><button id="tplDel" title="Delete the chosen template">Delete</button>
+        </span>
+        <span id="cueInfo" style="color:#9cf;font-size:12px"></span>
+        <details id="cueListD" style="flex-basis:100%"><summary>All cues <span id="cueListN"></span></summary><div id="cueChips"></div><div id="cueList"></div></details>
+        <div class="tip">Cues lane: click empty space to add a cue, click a cue to select it, drag to move it, right-click to delete it &middot; Ctrl or Shift + click selects several, Shift + drag over empty space boxes a stretch &middot; every cue follows the Snap setting</div>
+      </div>
+    </div>
+    <details class="edhelp"><summary>Mouse &amp; keyboard help</summary><div class="hint" style="padding:0 10px 5px"><kbd>&larr;</kbd><kbd>&rarr;</kbd> step by Snap (Shift = by bar) &middot; Ruler/waveform: click or drag to seek, Shift+drag to loop that part (snaps to bars) &middot; Pattern lane: drag to paint the selected pattern over bars, right-click to clear &middot; On the Pattern, Cuts, Groups, Looks, Video speed and Transitions lanes, Shift+drag paints (or clears) single beats instead of whole bars &middot; Hit lane: click to add/remove a hit (snapped) &middot; Beat lane: drag a tick to move a beat (Shift = also move all later beats), double-click = start of bar &middot; Cues lane: click to add a cue (every cue type follows the Snap setting, down to fractions of a beat), drag to move, right-click or Delete to remove (a Pinned clip plays the chosen video for that many beats, looping if it is shorter; how long clips play when picked at random is set per video in the Library) &middot; Cuts lane: drag to paint the selected clip length over bars (overrides the Settings default there), right-click to clear &middot; Clips lane (songs with a fixed clip order): click a cut to choose its clip, drag it onto another to swap them, right-click for another clip, double-click to go there &middot; Groups lane: paint a clip group over bars (only its clips play there) &middot; Looks lane: paint a color look or mirror over bars &middot; Video speed lane: paint a faster or slower beat for mapped clips (and the cuts) over bars, right-click to clear &middot; Transitions lane: paint how the cuts in those bars change over, right-click to clear &middot; A Background cue changes what shows behind the clips until the next one &middot; Cues lane, several cues: Ctrl or Shift + click adds or removes one, Shift+drag over empty space boxes a stretch, Ctrl+C / V / D / A copy, paste, duplicate and select all &middot; Countdown lane: click or drag to put the countdown's 0 on a beat, right-click to switch it off &middot; wheel = scroll, Ctrl+wheel = zoom (or use the +/&minus; buttons; Fit shows the whole song), Alt-drag = pan</div></details>
+  </div>
+  <canvas id="edCv"></canvas>
+</div>
+

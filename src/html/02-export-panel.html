@@ -1,0 +1,25 @@
+<div id="expPanel" class="panel hidden">
+  <h2>Export video <button data-close="expPanel">Close</button></h2>
+  <div class="hint" style="margin-top:0">Renders the song with its clips into an .mp4 you can upload (H.264 + AAC). Everything you see in the player is drawn into the picture (clips, background, looks, transitions, beat effects, cues, pictures and logo, countdown, title, visualizer, beat bar), but not the buttons or the editor.</div>
+  <div class="row"><label>Song</label><span id="expSong"></span></div>
+  <div class="row"><label>Part</label><select data-eo="part" id="expPart"><option value="all">Whole song</option><option value="range">From … to …</option></select>
+    <span id="expRange" style="display:none">from <input id="expFrom" type="number" min="0" step="0.1" value="0" style="width:80px"> s to <input id="expTo" type="number" min="0" step="0.1" style="width:80px"> s</span>
+    <button id="expTest" title="Fills in 10 seconds from the playhead: a quick way to check the look">10 s test from playhead</button></div>
+  <div class="row"><label>Size</label><select data-eo="res" id="expRes"><option value="1080">1080p (1920×1080)</option><option value="720">720p (1280×720)</option></select>
+    <select data-eo="fps" id="expFps"><option value="30">30 fps</option><option value="60">60 fps</option></select>
+    <select data-eo="q" id="expQ"><option value="8">Good quality</option><option value="12">High quality</option><option value="20">Very high quality</option></select></div>
+  <div class="row"><label>Clip choice</label><input id="expSeed" type="number" min="0" step="1" style="width:110px"><button id="expDice" title="A new random selection of clips">&#127922; New</button><span class="hint" style="margin:0" id="expSeedN">Same number = same video again</span></div>
+  <div class="hint" id="expInfo"></div>
+  <div class="hint" id="expSupport"></div>
+  <div class="row"><button id="expGo" style="font-weight:600">Render video</button><button id="expStop" style="display:none">Stop</button><progress id="expProg" style="display:none;flex:1" value="0" max="1"></progress></div>
+  <div class="hint" id="expPhase"></div>
+  <div class="row" id="expDone" style="display:none"><button id="expSave" style="font-weight:600">&#128190; Save video</button></div>
+  <details id="expBatch"><summary>Render several songs in a row</summary>
+    <div class="hint">Renders each ticked song, whole, with the size and quality chosen above and its own clips (a new clip choice for every song). In Chrome or Edge you pick one folder and every video is saved there. Keep this tab in front until it is finished.</div>
+    <div class="row"><button id="bxAll">All</button><button id="bxNone">None</button><span class="hint" id="bxCount" style="margin:0"></span></div>
+    <div id="bxList"></div>
+    <div class="row"><button id="bxGo" style="font-weight:600">Render the ticked songs</button><button id="bxStop" style="display:none">Stop the batch</button></div>
+    <div class="hint" id="bxLog"></div>
+  </details>
+  <div class="hint">It renders frame by frame, slower or faster than real time depending on your computer, and the song stops while it works; the rest of the app is locked until it is done. Keep this tab in front. The sound is the song at full volume. In Chrome or Edge the file is written where you choose; the finished video is held in memory until you save it.</div>
+</div>

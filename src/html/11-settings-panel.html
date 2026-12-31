@@ -1,0 +1,196 @@
+<div id="setPanel" class="panel hidden">
+  <h2><span>Settings</span><input type="search" id="setQ" placeholder="Find a setting…  ( / )" autocomplete="off" aria-label="Find a setting"><button id="setDock" title="">Right</button><button data-close="setPanel">Close</button></h2>
+  <div class="sres hint" id="setFound"></div>
+  <div class="stabs" id="setTabs">
+    <button data-stab="video" class="on"><i>&#127902;</i> Video</button>
+    <button data-stab="look"><i>&#10024;</i> Effects &amp; title</button>
+    <button data-stab="bar"><i>&#9202;</i> Beatbar</button>
+    <button data-stab="maps"><i>&#9835;</i> Timing &amp; audio</button>
+    <button data-stab="keys"><i>&#9000;</i> Shortcuts</button>
+  </div>
+  <div class="sbody">
+  <div class="spane" data-spane="video">
+    <h3>Cutting</h3>
+    <div class="row"><label>Clip length</label><select data-k="cutN" data-num="1">
+      <option value="1">1 beat</option><option value="2">2 beats</option><option value="3">3 beats</option>
+      <option value="4">4 beats</option><option value="6">6 beats</option><option value="8">8 beats</option>
+      <option value="16">16 beats</option><option value="32">32 beats</option>
+      <option value="0">Play through (until the clip ends)</option>
+    </select></div>
+    <div class="hint sub">Default for the whole song. Bars painted in the song editor's Cuts lane override it.</div>
+    <div class="row"><label>Random start point</label><input type="checkbox" data-k="randomStart"><span class="hint">start each clip at a random time, when it is longer than needed</span></div>
+    <h3>Picture</h3>
+    <div class="row"><label>Fit</label><select data-k="fit"><option value="cover">Fill screen (crop)</option><option value="contain">Fit inside (bars)</option></select></div>
+    <div class="row"><label>Clip size</label><input type="range" data-k="clipSize" min="30" max="100" step="5"><output></output></div>
+    <div class="row"><label>Position</label><select data-k="clipPos"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="cl">Middle left</option><option value="c">Center</option><option value="cr">Middle right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option></select></div>
+    <div class="row"><label>Rounded corners</label><input type="range" data-k="clipRound" min="0" max="100" step="5"><output></output></div>
+    <div class="row"><label>Border</label><input type="range" data-k="clipBorder" min="0" max="30" step="1"><output></output><input type="color" data-k="clipBorderCol" title="Border color"></div>
+    <div class="row"><label>Shadow</label><input type="range" data-k="clipShadow" min="0" max="100" step="5"><output></output></div>
+    <div class="hint sub">Position and the frame show when a clip is smaller than the screen. A song can have its own size and position, and Clip size cues change them along the song (song editor).</div>
+    <div class="row"><label>Background</label><select data-k="bg"><option value="black">Black</option><option value="blur">Blurred clip</option><option value="file">Video or picture file</option></select></div>
+    <div class="row" data-show="bg=file"><label>File</label><select data-k="bgFile" id="bgFile" style="max-width:230px"></select></div>
+    <div class="hint sub">Shows around a clip that does not fill the screen: make Clip size smaller, or set Fit to "Fit inside". This is the default; a song can have its own, and Background cues change it along the song (song editor).</div>
+    <div class="row" id="bgBlurRow"><label>Blur <small>(blurred clip only)</small></label><input type="range" data-k="bgBlur" min="0" max="60" step="1"><output></output></div>
+    <div class="row" id="bgDimRow"><label>Darken</label><input type="range" data-k="bgDim" min="0" max="90" step="5"><output></output></div>
+    <div class="row"><label>Picture motion</label><select data-k="bgMove"><option value="off">Still</option><option value="gentle">Gentle pan and zoom</option><option value="strong">Strong pan and zoom</option></select></div>
+    <div class="row"><label>Beat pulse</label><input type="range" data-k="bgPulse" min="0" max="100" step="5"><output></output></div>
+    <div class="row"><label>Background files</label><label class="btn">Folder&hellip;<input type="file" id="inBgDir" webkitdirectory hidden></label><label class="btn">Files&hellip;<input type="file" id="inBgFiles" accept="video/mp4,video/webm,image/*,.mp4,.m4v,.webm,.mov,.ogv" multiple hidden></label></div>
+    <div id="bgSrcs"></div>
+    <div class="hint sub">Videos and pictures to use as backgrounds, apart from your clips. Videos loop and are silent. Chrome and Edge remember them. Darken applies to every background but black.</div>
+    <h3>Photos</h3>
+    <div class="row"><label>Motion</label><select data-k="photoMotion"><option value="off">Still</option><option value="gentle">Gentle pan and zoom</option><option value="strong">Strong pan and zoom</option></select></div>
+    <div class="row"><label>Tall photos</label><select data-k="photoTall"><option value="whole">Show the whole photo</option><option value="fill">Fill the screen and scroll</option></select></div>
+    <div class="row"><label>Stays for</label><select data-k="photoBeats" data-num="1"><option value="2">2 beats</option><option value="4">4 beats</option><option value="8">8 beats</option><option value="16">16 beats</option><option value="32">32 beats</option></select></div>
+    <div class="hint sub">&ldquo;Stays for&rdquo; applies when the clip length is <i>Play through</i>; otherwise a photo is cut like any clip.</div>
+    <h3>Transitions</h3>
+    <div class="row"><label>Between clips</label><select data-k="trans"><option value="none">None (hard cut)</option><option value="fade">Fade</option><option value="zoom">Zoom out</option><option value="slide">Slide</option><option value="blur">Blur dissolve</option><option value="flash">Flash</option><option value="glitch">Glitch</option><option value="random">Random each cut</option></select></div>
+    <div class="hint sub">How one clip changes into the next. A song can override it in the editor's Cuts &amp; look tab.</div>
+    <div class="row"><label>Transition time</label><input type="range" data-k="transMs" min="60" max="400" step="10"><output></output></div>
+  </div>
+  <div class="spane" data-spane="look" style="display:none">
+    <h3>Beat effect</h3>
+    <div class="row"><label>Effect on each hit</label><select data-k="fx"><option value="none">None</option><option value="pulse">Zoom pulse</option><option value="flash">Flash</option><option value="both">Pulse + flash</option></select></div>
+    <div class="row" data-show="fx!none"><label>Strength</label><input type="range" data-k="fxAmt" min="0.1" max="1" step="0.05"><output></output></div>
+    <h3>Song title</h3>
+    <div class="row"><label>Show the title</label><input type="checkbox" data-k="npOn"><span class="hint" style="margin:0">fades in when a song starts</span></div>
+    <div class="row"><label>Title look for</label><select id="npScope"><option value="all">All songs (the default look)</option><option value="song">This song only</option></select><button id="npMkDef" title="The title look on screen becomes the default for every song without its own">Make it the default</button></div>
+    <div class="hint sub" id="npScopeInfo"></div>
+    <div class="row" data-show="npOn"><label>Text for this song</label><input type="text" id="npT1" maxlength="200" placeholder="Title (the file name)"><input type="text" id="npT2" maxlength="200" placeholder="Artist"></div>
+    <div class="row" data-show="npOn"><label>Position</label><select data-k="npPos"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="cl">Middle left</option><option value="c">Center</option><option value="cr">Middle right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="free">Custom spot&hellip;</option></select><button id="npPlaceBtn" title="Drag the title to where you want it, on the picture">Place on screen&hellip;</button></div>
+    <div class="row" data-show="npOn npPos=free"><label>Across</label><input type="range" data-k="npX" min="0" max="100" step="1"><output></output></div>
+    <div class="row" data-show="npOn npPos=free"><label>Down</label><input type="range" data-k="npY" min="0" max="100" step="1"><output></output></div>
+    <div class="row" data-show="npOn"><label>Size</label><input type="range" data-k="npSize" min="2" max="14" step="0.5"><output></output></div>
+    <div class="row" data-show="npOn"><label>Starts after</label><input type="range" data-k="npDelay" min="0" max="30" step="0.5"><output></output></div>
+    <div class="row" data-show="npOn"><label>Stays on all song</label><input type="checkbox" data-k="npAlways"><span class="hint" style="margin:0">fades in and stays until the song ends</span></div>
+    <div class="row" data-show="npOn npAlways=false"><label>Shows for</label><input type="range" data-k="npSecs" min="1" max="30" step="1"><output></output></div>
+    <div class="row" data-show="npOn npAlways=false"><label>Show it again</label><select data-k="npAgain"><option value="never">No</option><option value="end">Near the end of the song</option></select></div>
+    <div class="row" data-show="npOn"><label>Fade time</label><input type="range" data-k="npFade" min="0.2" max="3" step="0.1"><output></output></div>
+    <h3 data-show="npOn">Title style</h3>
+    <div class="row" data-show="npOn"><label>Font</label><select data-k="npFont"><option value="sans">Sans</option><option value="impact">Impact</option><option value="mono">Monospace</option><option value="serif">Serif</option><option value="script">Script</option></select></div>
+    <div class="row" data-show="npOn"><label>Title color</label><input type="color" data-k="npColor" title="Color of the song title"></div>
+    <div class="row" data-show="npOn npArtist"><label>Artist color</label><input type="color" data-k="npColor2" title="Color of the artist line"></div>
+    <div class="row" data-show="npOn"><label>Text effect</label><select data-k="npFx"><option value="none">None</option><option value="shadow">Drop shadow</option><option value="outline">Outline</option><option value="glow">Glow</option></select><input type="color" data-k="npFxColor" data-show="npFx!none npFx!shadow" title="Outline / glow color"></div>
+    <div class="row" data-show="npOn"><label>All capitals</label><input type="checkbox" data-k="npCaps"></div>
+    <div class="row" data-show="npOn"><label>Show the artist</label><input type="checkbox" data-k="npArtist"><span class="hint" style="margin:0">the part of the file name before &ldquo; - &rdquo;</span></div>
+    <h3>Logo</h3>
+    <div class="row"><label>Logo</label><select data-k="logo" id="logoSel" style="max-width:190px"><option value="">None</option></select><label class="btn">Add&hellip;<input type="file" id="inLogo" accept="image/*,.svg" hidden></label></div>
+    <div class="hint sub">A picture that is always there, over everything else, on screen and in exported videos. See-through parts of a PNG stay see-through. An animated picture shows as a still.</div>
+    <div class="row" data-show="logo"><label>Position</label><select data-k="logoPos"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="cl">Middle left</option><option value="c">Center</option><option value="cr">Middle right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option></select></div>
+    <div class="row" data-show="logo"><label>Size</label><input type="range" data-k="logoSize" min="5" max="100" step="1"><output></output></div>
+    <div class="row" data-show="logo"><label>Opacity</label><input type="range" data-k="logoOp" min="10" max="100" step="5"><output></output></div>
+    <div id="picRows"></div>
+    <div class="hint sub" id="picNote" style="display:none;color:var(--acc)"></div>
+    <div class="hint sub">Pictures for the logo and for Picture cues are kept in this browser, not in backups. On another computer, add them again under the same names.</div>
+    <h3>Audio visualizer</h3>
+    <div class="row"><label>Style</label><select data-k="viz"><option value="off">Off</option><option value="bars">Spectrum bars</option><option value="mirror">Mirrored bars</option><option value="wave">Waveform</option></select><input type="color" data-k="vizCol" title="Color"></div>
+    <div class="row" data-show="viz!off"><label>Opacity</label><input type="range" data-k="vizOp" min="10" max="100" step="5"><output></output></div>
+    <div class="row" data-show="viz!off"><label>Height</label><input type="range" data-k="vizH" min="10" max="60" step="2"><output></output></div>
+  </div>
+  <div class="spane" data-spane="bar" style="display:none">
+    <div class="bbpin"><canvas id="bbPrev" width="480" height="110"></canvas><div class="bbedit" id="bbEditing"></div></div>
+    <h3>Beatbar</h3>
+    <div class="row"><label>Show the beatbar</label><input type="checkbox" data-k="showBar"></div>
+    <div class="row"><label>Look for</label><select id="bbScope" title="Where the look settings below are saved"><option value="all">All songs (the default look)</option><option value="song">This song only</option></select><button id="bbMkDef" title="The look on screen becomes the default for every song without its own">Make it the default</button></div>
+    <div class="hint sub" id="bbScopeInfo"></div>
+    <div class="row"><label>Layout</label><select data-k="barLayout"><option value="strip">Strip along the bottom</option><option value="side">Vertical strip at one side</option><option value="circle">Rings closing in on the center</option></select></div>
+    <div class="row" data-show="barLayout=side"><label>Side</label><select data-k="barSide"><option value="left">Left</option><option value="right">Right</option></select></div>
+    <div class="row" data-show="showBar"><label>Look-ahead</label><input type="range" data-k="lookahead" min="1" max="8" step="0.25"><output></output></div>
+    <div class="row" data-show="barLayout=strip"><label>Height</label><input type="range" data-k="barH" min="70" max="240" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>Mirror</label><select data-k="barMirror"><option value="off">Off: beats come from one side</option><option value="both">Both sides, meeting at the marker</option><option value="alt">Alternate sides</option><option value="bars">Bar starts from one side, beats from the other</option></select></div>
+    <div class="row" data-show="barLayout!circle barMirror=off"><label>Marker position</label><input type="range" data-k="marker" min="4" max="45" step="1"><output></output></div>
+    <div class="row" data-show="barLayout!circle barMirror!off"><label>Meeting point</label><input type="range" data-k="barMeet" min="10" max="90" step="1"><output></output></div>
+    <h3>Beat indicators</h3>
+    <div class="row"><label>Presets</label><span id="bbPresets" class="bbpre"></span></div>
+    <div class="row"><label>My looks</label><select id="bbMineSel" title="Beat bar looks you saved"></select><button id="bbMineUse" title="Use the chosen look">Use</button><button id="bbMineSave" title="Save the look on screen under a name">Save current&hellip;</button><button id="bbMineDel" title="Delete the chosen look">Delete</button></div>
+    <div class="row"><label></label><button id="bbMineExp" title="Save all your looks to a file">Export looks</button><label class="btn">Import looks&hellip;<input type="file" id="inBbL" accept=".json,application/json" hidden></label><span class="hint" id="bbMineInfo" style="margin:0"></span></div>
+    <div class="row"><label>Bar start</label><select data-k="barSh2" class="bbsh"></select><input type="color" data-k="barC2" title="Color"></div>
+    <div class="row"><label>On a beat</label><select data-k="barSh1" class="bbsh"></select><input type="color" data-k="barC1" title="Color"></div>
+    <div class="row"><label>Between beats</label><select data-k="barSh0" class="bbsh"></select><input type="color" data-k="barC0" title="Color"></div>
+    <div class="hint sub">&ldquo;Between beats&rdquo; are the hits of the hit pattern that fall off the beat.</div>
+    <div class="row"><label>Size</label><input type="range" data-k="barSize" min="50" max="200" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>Bar start size</label><input type="range" data-k="barSz2" min="50" max="200" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>On a beat size</label><input type="range" data-k="barSz1" min="50" max="200" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>Between beats size</label><input type="range" data-k="barSz0" min="50" max="200" step="5"><output></output></div>
+    <div class="row" id="bbSymRow"><label>Symbol</label><input type="text" data-k="barSym" maxlength="8" size="6" style="width:90px" title="An emoji or a letter"><span class="hint" style="margin:0">used by the &ldquo;Symbol&rdquo; shape: an emoji or a letter</span></div>
+    <div class="row" id="bbImgRow"><label>Image</label><label class="btn">Choose&hellip;<input type="file" id="inBarImg" accept="image/*" hidden></label><button id="barImgClear" title="Forget the picture">Remove</button><span class="hint" id="barImgName" style="margin:0"></span></div>
+    <div class="row"><label>Glow</label><input type="range" data-k="barGlow" min="0" max="30" step="1"><output></output></div>
+    <div class="row"><label>Outline</label><input type="checkbox" data-k="barOutline"><input type="color" data-k="barOutCol" title="Outline color (also used by the marker)"></div>
+    <h3>Ring on main beats</h3>
+    <div class="row"><label>Show the ring</label><select data-k="barRing"><option value="cut">On the beat of the next video cut</option><option value="bar">On every main beat</option><option value="off">Never</option></select></div>
+    <div class="row" data-show="barRing!off"><label>Ring color</label><input type="color" data-k="barRingCol" title="Ring color"></div>
+    <div class="row" data-show="barRing!off barLayout!circle"><label>Ring shape</label><select data-k="barRingSh"><option value="circle">Circle</option><option value="same">Same as the beat</option><option value="square">Square</option><option value="diamond">Diamond</option><option value="triangle">Arrow</option><option value="star">Star</option><option value="hexagon">Hexagon</option><option value="heart">Heart</option></select></div>
+    <div class="row" data-show="barRing!off"><label>Ring line</label><select data-k="barRingStyle"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></div>
+    <div class="row" data-show="barRing!off"><label>Thickness</label><input type="range" data-k="barRingW" min="1" max="10" step="0.5"><output></output></div>
+    <div class="row" data-show="barRing!off"><label>Distance from beat</label><input type="range" data-k="barRingGap" min="0" max="24" step="1"><output></output></div>
+    <h3>Ring on the countdown&rsquo;s 0</h3>
+    <div class="row" title="The dashed ring on the beat where the countdown reaches 0"><label>Show the ring</label><input type="checkbox" data-k="barCdRing"><span class="hint" style="margin:0">on the beat the countdown reaches 0</span></div>
+    <div class="row" data-show="barCdRing" title="The dashed ring on the beat where the countdown reaches 0"><label>Ring color</label><input type="color" data-k="barCdRingCol"></div>
+    <div class="row" data-show="barCdRing barLayout!circle" title="The dashed ring on the beat where the countdown reaches 0"><label>Ring shape</label><select data-k="barCdRingSh"><option value="circle">Circle</option><option value="same">Same as the beat</option><option value="square">Square</option><option value="diamond">Diamond</option><option value="triangle">Arrow</option><option value="star">Star</option><option value="hexagon">Hexagon</option><option value="heart">Heart</option></select></div>
+    <div class="row" data-show="barCdRing" title="The dashed ring on the beat where the countdown reaches 0"><label>Ring line</label><select data-k="barCdRingStyle"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></div>
+    <div class="row" data-show="barCdRing" title="The dashed ring on the beat where the countdown reaches 0"><label>Thickness</label><input type="range" data-k="barCdRingW" min="1" max="10" step="0.5"><output></output></div>
+    <div class="row" data-show="barCdRing" title="The dashed ring on the beat where the countdown reaches 0"><label>Distance from beat</label><input type="range" data-k="barCdRingGap" min="0" max="24" step="1"><output></output></div>
+    <h3>Movement</h3>
+    <div class="row"><label>Motion</label><select data-k="barAnim"><option value="none">Still</option><option value="spin">Spin, settling at the marker</option><option value="pulse">Pulse</option><option value="wobble">Wobble</option></select></div>
+    <div class="row"><label>On the hit</label><select data-k="barHit"><option value="fade">Fade and grow</option><option value="shrink">Shrink away</option><option value="pop">Pop</option><option value="rise">Float up</option><option value="stay">Stay, then vanish</option></select></div>
+    <div class="row"><label>Vanish time</label><input type="range" data-k="barHitMs" min="0" max="800" step="10" title="0 = automatic (quick in mirror mode)"><output></output></div>
+    <div class="row"><label>Approach speed</label><select data-k="barCurve"><option value="linear">Steady</option><option value="accel">Speeds up towards the marker</option><option value="decel">Slows down towards the marker</option></select></div>
+    <div class="row" data-show="barLayout!circle"><label>Far away</label><select data-k="barDepth"><option value="off">Same as near</option><option value="size">Smaller</option><option value="fade">Fainter</option><option value="both">Smaller and fainter</option></select></div>
+    <div class="row" data-show="barLayout!circle"><label>Path</label><select data-k="barPath"><option value="straight">Straight</option><option value="arc">Arc</option><option value="wave">Wave</option><option value="bounce">Bounce</option></select></div>
+    <h3>Color &amp; loudness</h3>
+    <div class="row"><label>Color mode</label><select data-k="barCol"><option value="fixed">The colors above</option><option value="loud">Louder beats shift to another color</option><option value="cycle">Colors slowly cycle through the song</option><option value="section">Tinted by the painted Look or Group</option></select><input type="color" data-k="barCL" data-show="barCol=loud" title="Color of the loudest beats"></div>
+    <div class="row"><label>React to loudness</label><select data-k="barReact"><option value="off">No</option><option value="marker">The hit marker grows with the music</option><option value="all">Marker, and louder beats are bigger</option></select></div>
+    <div class="row" data-show="barReact!off"><label>Strength</label><input type="range" data-k="barReactAmt" min="0" max="100" step="5"><output></output></div>
+    <h3>Hit marker</h3>
+    <div class="row"><label>Shape</label><select data-k="barMSh" class="bbshm"></select></div>
+    <div class="row"><label>Color</label><select data-k="barMMode"><option value="follow">Follows the bar start / beat colors</option><option value="custom">One color</option></select><input type="color" data-k="barMCol" data-show="barMMode!follow" title="Marker color"></div>
+    <h3 data-show="barLayout!circle">Line and shade</h3>
+    <div class="row" data-show="barLayout!circle"><label>Line</label><select data-k="barLine"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option><option value="none">None</option></select><input type="color" data-k="barLineCol" data-show="barLine!none" title="Line color"></div>
+    <div class="row" data-show="barLine!none barLayout!circle"><label>Line opacity</label><input type="range" data-k="barLineOp" min="5" max="100" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>Dark shade behind</label><input type="range" data-k="barShade" min="0" max="100" step="5"><output></output></div>
+    <div class="row" data-show="barLayout!circle"><label>Panel behind</label><select data-k="barPanel"><option value="off">None</option><option value="glass">Frosted glass</option><option value="dark">Dark</option></select></div>
+    <h3>Extras</h3>
+    <div class="row" data-show="barLayout!circle"><label>Bar lines</label><input type="checkbox" data-k="barLines"><span class="hint" style="margin:0" title="A thin line across the bar at each bar start (color: the line color above)">a line at each bar start</span></div>
+    <div class="row" data-show="barLayout!circle"><label>Beat ticks</label><input type="checkbox" data-k="barTicks"><span class="hint" style="margin:0" title="A small tick for every beat of the song, also the ones the hit pattern skips">a tick for every beat</span></div>
+    <div class="row"><label>Next-hit ring</label><input type="checkbox" data-k="barGhost"><span class="hint" style="margin:0" title="A ring closes in on the marker just before each hit">a ring before each hit</span></div>
+    <div class="row" data-show="barLayout!circle"><label>Cue icons</label><input type="checkbox" data-k="barCues"><span class="hint" style="margin:0" title="Small icons for the cues that are coming up (flash, message, transition...)">icons for coming cues</span></div>
+    <div class="row"><label>Screen-edge glow</label><select data-k="barEdge"><option value="off">Off</option><option value="bars">On bar starts</option><option value="all">On every hit</option></select></div>
+    <div class="row"><label>Counter</label><select data-k="barCount"><option value="off">Off</option><option value="beat">Beat number</option><option value="full">Bar and beat</option></select></div>
+    <div class="row" data-show="barCount!off"><label>Counter font</label><select data-k="barCountFont"><option value="sans">Sans</option><option value="impact">Impact</option><option value="mono">Monospace</option><option value="serif">Serif</option></select><select data-k="barCountPos" title="Where it sits"><option value="below">Below the marker</option><option value="above">Above the marker</option></select></div>
+    <div class="row" data-show="barCount!off"><label>Counter size</label><input type="range" data-k="barCountSize" min="50" max="200" step="5"><output></output></div>
+    <div class="row" data-show="barCount!off"><label>Counter shows</label><select data-k="barCountWhen"><option value="always">All the time</option><option value="bars">Only at the start of each bar</option></select></div>
+    <div class="row" data-show="barLayout!circle"><label>Trails</label><select data-k="barTrail"><option value="off">Off</option><option value="short">Short</option><option value="long">Long</option></select></div>
+    <div class="row"><label>Hit effect</label><select data-k="barBurst"><option value="off">Off</option><option value="ring">Ripple</option><option value="sparks">Sparks</option></select></div>
+  </div>
+  <div class="spane" data-spane="maps" style="display:none">
+    <h3>This song</h3>
+    <div class="row"><label>BPM <b id="bpmVal">-</b></label>
+      <button data-act="bpm-1">-1</button><button data-act="bpm-0.1">-0.1</button><button data-act="bpm+0.1">+0.1</button><button data-act="bpm+1">+1</button>
+      <button data-act="half">&divide;2</button><button data-act="double">&times;2</button><button data-act="tap" title="Tap on the first beat of the bar (T)">Tap</button></div>
+    <div class="row"><label>Offset</label>
+      <button data-act="shift-0.02">-20 ms</button><button data-act="shift-0.005">-5 ms</button><button data-act="shift+0.005">+5 ms</button><button data-act="shift+0.02">+20 ms</button>
+      <span class="hint" style="margin:0">keys <kbd>[</kbd> <kbd>]</kbd></span></div>
+    <div class="row"><label>Beats per bar</label><select id="barSel"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select>
+      <button data-act="rotate" title="Move the downbeat to the next beat (D)">Shift downbeat</button>
+      <button data-act="redetect">Re-detect</button></div>
+    <div class="hint sub">Saved automatically per song (name + size) in this browser. The Editor button opens the full beat map editor.</div>
+    <h3>Sync</h3>
+    <div class="row"><label>Audio/visual offset</label><input type="range" data-k="latency" min="-300" max="300" step="5"><output></output></div>
+    <div class="hint sub">Positive = visuals earlier (use if beats reach the marker after you hear them); negative = later (use if they arrive before you hear them). Output latency reported by the browser is already compensated.</div>
+    <h3>Cues</h3>
+    <div class="row"><label>New cue lengths in</label><select data-k="cueUnit"><option value="beats">Beats (follow the tempo)</option><option value="secs">Seconds</option></select></div>
+    <div class="hint sub">The unit used for the length of a cue you add in the song editor.</div>
+    <h3>Video beat maps</h3>
+    <div class="row"><label>Use video maps</label><input type="checkbox" data-k="useMaps"><span class="hint" style="margin:0">mapped clips are speed-warped so their marks land on beats</span></div>
+    <div class="row" data-show="useMaps"><label>Speed matching</label><select data-k="warpMode"><option value="exact">Every beat (marks land on every song beat)</option><option value="natural">Natural (skip/insert beats to stay near normal speed)</option></select></div>
+    <div class="row" data-show="useMaps"><label>Slowest speed</label><input type="range" data-k="warpMin" min="0.05" max="1" step="0.05"><output></output></div>
+    <div class="row" data-show="useMaps"><label>Fastest speed</label><input type="range" data-k="warpMax" min="1" max="12" step="0.05"><output></output></div>
+    <h3>Clip audio</h3>
+    <div class="row" title="The sound of the video clips themselves, mixed with the song (0 = off). Clip audio cues in the editor change it in parts of the song; this level plays before the first cue."><label>Clip audio</label><input type="range" data-k="clipAudio" min="0" max="100" step="5"><output></output><span class="hint" style="margin:0 0 0 auto">the clips&rsquo; own sound (0 = off)</span></div>
+    <div class="row"><label>Lower the song by</label><input type="range" data-k="clipDuck" min="0" max="80" step="5"><output></output><span class="hint" style="margin:0">while a clip's sound is up</span></div>
+    <div class="row" title="Off: a clip that plays more than about a sixth faster or slower than normal is silent, because its pitch would change with the speed."><label>Keep it when warped</label><input type="checkbox" data-k="clipWarp"><span class="hint" style="margin:0">off: sped-up or slowed clips are silent</span></div>
+  </div>
+  <div class="spane" data-spane="keys" style="display:none" id="keysPane"></div>
+  </div>
+  <div class="sfoot"><button id="setReset" title="Put every setting on this tab back to its default">Reset this tab</button><button id="setFold" title="Fold or unfold the groups on this tab">Fold groups</button><span class="hint" id="setResetNote"></span></div>
+</div>
+

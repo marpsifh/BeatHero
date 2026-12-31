@@ -1,0 +1,62 @@
+<div id="libPanel" class="panel hidden">
+  <h2>Library <button data-close="libPanel">Close</button></h2>
+  <div class="libbar">
+    <span class="lg"><span class="cap">Add music</span><label class="btn">Folder&hellip;<input type="file" id="inSongDir" webkitdirectory hidden></label><label class="btn">Files&hellip;<input type="file" id="inSongFiles" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus" multiple hidden></label></span>
+    <span class="lg"><span class="cap">Add videos / photos</span><label class="btn">Folder&hellip;<input type="file" id="inVidDir" webkitdirectory hidden></label><label class="btn">Files&hellip;<input type="file" id="inVidFiles" accept="video/mp4,video/webm,image/*,.mp4,.m4v,.webm,.mov,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple hidden></label></span>
+    <input type="text" id="libQ" placeholder="&#128269; Find by name, folder or tag" autocomplete="off">
+  </div>
+  <div class="hint" id="keepInfo"></div>
+  <div class="hint" id="bkNote" style="display:none"><span id="bkTxt"></span> <button id="bkGo" title="Download all your beat maps as one file (the same as Export all under Sources &amp; storage)">Back up now</button><button id="bkLater" title="Hide this for two weeks">Later</button></div>
+  <div class="stabs" id="libTabs">
+    <button data-ltab="songs" class="on">&#9835; Songs <span class="tc" id="tcS"></span></button>
+    <button data-ltab="videos">&#127902; Videos &amp; photos <span class="tc" id="tcV"></span></button>
+    <button data-ltab="src">&#128193; Sources &amp; storage</button>
+  </div>
+  <div class="lbody">
+    <div class="lpane" data-lpane="songs">
+      <div class="ltool"><span class="cnt" id="songCount">0 songs</span>
+        <label title="Play the songs in random order"><input type="checkbox" data-k="shuffle"> Shuffle</label>
+        <label title="By folder and name, or your own order: drag the rows to arrange the songs">Order <select data-k="songOrder"><option value="name">By folder and name</option><option value="mine">My order (drag to move)</option></select></label>
+        <label title="The next song starts this many seconds before the current one ends, and the two overlap (0 = off)">Crossfade <input type="range" data-k="xfade" min="0" max="12" step="1" style="width:90px"><output></output></label>
+        <span class="sp"></span><button id="bFoldS" style="display:none">Fold all</button><button id="bClrS">Remove all</button></div>
+      <div id="queueBar"></div>
+      <div id="songList"></div>
+      <div class="hint">Click a song to play it (<kbd>Ctrl</kbd>+click plays it and keeps this window open). <b>+</b> puts it in the play queue (it plays right after the current song); in &ldquo;My order&rdquo; drag a row by its handle to move it. &#10005; removes it from the library (its saved beat map is kept).</div>
+    </div>
+    <div class="lpane" data-lpane="videos" style="display:none">
+      <div class="ltool"><span class="cnt" id="vidCount">0 videos</span>
+        <label title="List and play only videos that have a valid beat map (3 or more marks inside the in/out points). Pictures are not affected."><input type="checkbox" data-k="markedOnly"> Only clips with marks</label>
+        <label title="List and show your pictures along with the videos. With no video loaded they are shown either way."><input type="checkbox" data-k="usePics"> Include pictures</label>
+        <label title="A video inside a subfolder gets the folder name(s) as tags, so it can be used as a group"><input type="checkbox" data-k="folderTags"> Tag clips by folder</label>
+        <span class="acts"><button id="vbAll">Select all shown</button><button id="bFoldV" style="display:none">Fold all</button><button id="bClrV">Remove all</button></span></div>
+      <div id="vBulk"><b id="vbN"></b>
+        <label>Tags <input type="text" id="vbTags" placeholder="e.g. fast, city" maxlength="120" title="Group names, separated by commas"></label><button id="vbAdd" title="Give the ticked clips these tags">Add</button><button id="vbDel" title="Take these tags off the ticked clips">Take off</button>
+        <select id="vbLen" title="How long the ticked clips play each time they come up at random"></select><select id="vbVol" title="The volume of the ticked clips' own sound"></select>
+        <span class="sp"></span><button id="vbRm" class="danger" title="Take the ticked clips out of the library (their saved beat maps are kept)">Remove</button><button id="vbClr">Clear</button></div>
+      <div id="vidList"></div>
+      <div class="hint">Each clip: how long it plays when picked at random, its sound, its tags (groups) and its beat map; press <b>Settings</b> on a row to change them (wide windows show them in the row). Tick clips, or a whole folder, to change several at once. Videos must be in a format your browser can decode (mp4 H.264, webm). Photos can be JPG, PNG, WebP, GIF, BMP or AVIF (not iPhone HEIC).</div>
+    </div>
+    <div class="lpane" data-lpane="src" style="display:none">
+      <h3>Remembered sources</h3>
+      <div class="hint" id="srcHint" style="margin-top:0">Everything you load is remembered and comes back next time.</div>
+      <div id="srcBox" style="display:none"><div class="row"><button id="bRestore2" title="Read the remembered folders and files again (picks up new files)">Reload all</button></div><div id="srcList"></div></div>
+      <div class="hint" id="srcEmpty">Nothing remembered yet. Folders and files you add above show up here.</div>
+      <h3>Browser storage</h3>
+      <div class="row"><label>Keep copies of files</label><input type="checkbox" data-k="keepCopies"></div>
+      <div class="hint sub">Copies every file you load into this browser so it is still there after a refresh. This uses disk space (a video collection can be several GB). Needed in Firefox; Chrome and Edge remember folders without copying.</div>
+      <h3>Video previews</h3>
+      <div class="row"><label>Saved previews</label><span class="cnt" id="thInfo" style="min-width:0">-</span><button id="thClear" title="Delete the saved preview pictures; they are made again when you scroll the Videos tab">Clear previews</button></div>
+      <div class="hint sub">One small picture per clip (about 10 KB each) is saved in this browser so it appears instantly next time. They are made as you scroll the Videos tab.</div>
+      <h3>Backup</h3>
+      <div class="row" id="abRow"><label>Automatic backup</label><button id="abPick" title="The folder the copies are saved in">Choose folder&hellip;</button><button id="abFix" style="display:none">Allow</button><button id="abOff" style="display:none" title="Stop the automatic backup (the files in the folder stay)">Switch off</button></div>
+      <div class="hint sub" id="abInfo"></div>
+      <div class="row"><label>Back up / move</label><button id="bExpMaps" title="Download every saved song and video beat map (and optionally your settings) as one JSON file">Export all&hellip;</button>
+        <label class="btn">Import&hellip;<input type="file" id="inMaps" accept=".json,application/json" hidden></label></div>
+      <div class="row"><label>Include my settings</label><input type="checkbox" id="expWithSet" checked></div>
+      <div class="hint sub" id="bkInfo"></div>
+      <div class="hint sub" id="mapsInfo">Maps are stored in this browser; export to back them up or move them to another browser or computer.</div>
+      <div class="hint sub">The file holds all beat maps (with their cues, countdowns and per-song looks) and, if ticked, every setting and default look, your saved looks and cue templates, and the song order. It does not hold the background picture, the background files and folders, the beat bar picture, the logo and Picture cue images, the remembered folders (add them again) or the video previews. An automatic backup always has the settings too, and <b>Import</b> brings any of these files back.</div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,41 @@
+#ved{position:fixed;inset:0;background:#0b0b11;z-index:12;display:flex;flex-direction:column}
+#ved.hidden{display:none}
+#ved .vtb{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;padding:6px 12px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
+#ved .vtb label{color:#bbb;display:flex;align-items:center;gap:5px}
+#ved button{padding:3px 9px}
+#ved button kbd{margin-left:5px;padding:0 4px;font-size:10px;opacity:.7}
+#ved button.danger{color:#f88;border-color:rgba(255,120,120,.45)}
+#ved button.danger:hover{background:rgba(229,51,51,.25);color:#fff}
+#ved input[type=number]{width:84px;background:#222;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#veStage{position:relative;flex:1;min-height:60px;display:flex;justify-content:center;align-items:center;background:#000;overflow:hidden}
+#veV{width:100%;height:100%;object-fit:contain;background:#000}
+#veCv{display:block;width:100%;height:170px;cursor:crosshair}
+#veInfo{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:92%;padding:5px 14px;border-radius:9px;background:rgba(8,10,18,.82);border:1px solid rgba(120,190,255,.45);color:#cfe6ff;font-size:13px;text-align:center;pointer-events:none}
+#veInfo:empty{display:none}
+#veSave:not(:empty){font-size:12px;padding:1px 9px;border-radius:9px;border:1px solid rgba(120,220,120,.4);color:#7d7;white-space:nowrap}
+#veSave:not(:empty)::before{content:'\25CF  ';font-size:9px}
+#veSave[data-s="busy"]{color:#fc6;border-color:rgba(255,204,102,.4)}
+#veSave[data-s="bad"]{color:#f88;border-color:rgba(255,120,120,.5)}
+#veTime{min-width:112px;text-align:center}
+#veStrip{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:4px 12px;font-size:12px;color:#9ab;border-top:1px solid rgba(255,255,255,.07);max-height:78px;overflow:auto}
+#veStrip .sl{text-transform:uppercase;letter-spacing:.07em;font-size:10px;color:var(--acc)}
+#veRepList{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#veRepList .none{color:#667}
+#veHover{min-width:140px;text-align:right;color:#9cf}
+#veStrip .bg{align-items:center;gap:4px;color:#9ab}
+#veStrip button{padding:1px 9px;line-height:18px}
+#ved .vtb.top{gap:6px 12px;background:rgba(255,255,255,.03)}
+#ved .bg{display:inline-flex;gap:3px}
+#ved .vgs .bg{align-items:center}   /* (the bunches with a word in front: Jump, Nudge, Move all) */
+#ved .vgs{padding:4px 12px 8px;gap:4px 12px;max-height:46vh;overflow-y:auto}   /* in a small window the tools scroll, so the video and the timeline keep their room */
+#ved .vtb,#veStrip,#veCv,#ved .edhelp{flex:none}
+#ved .vauto{margin-top:7px}
+#ved #veAutoGrp{display:none}
+#ved.auto #veAutoGrp{display:inline-flex}
+#ved .reprow{display:inline-flex;gap:4px;align-items:center;background:rgba(80,170,255,.12);border:1px solid rgba(80,170,255,.35);border-radius:8px;padding:1px 6px;color:#bcd}
+#ved .reprow input[type=number]{width:54px}
+#ved .grp{display:inline-flex;flex-wrap:wrap;gap:5px 10px;align-items:center;padding:4px 10px 6px;border:1px solid rgba(255,255,255,.08);border-radius:8px;position:relative;margin-top:7px}
+#ved .gl{position:absolute;top:-8px;left:8px;background:#0b0b11;padding:0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);white-space:nowrap}
+#ved .gl small{text-transform:none;letter-spacing:0;color:#889;font-size:10px}
+#ved .edhelp{padding:2px 12px 4px;font-size:12px;color:#aaa}
+#ved .edhelp summary{cursor:pointer;padding:2px 0}

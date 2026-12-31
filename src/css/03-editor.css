@@ -1,0 +1,70 @@
+#ed{position:fixed;left:0;right:0;bottom:var(--bb);max-height:calc(100vh - var(--bb));overflow-y:auto;background:rgba(12,12,18,.97);border-top:1px solid var(--line);z-index:4;display:none;flex-direction:column}
+body.edopen #ed{display:flex}
+body.edopen #bHelp{display:none}   /* the editor has its own Help button */
+#edHead{display:flex;flex:none;align-items:stretch;position:sticky;top:0;z-index:2;background:#0c0c12;border-bottom:1px solid var(--line)}
+#edHeadL{flex:1;min-width:0}
+#edPrev{flex:none;align-self:center;width:192px;height:108px;margin:6px 10px 6px 0;border:1px solid var(--line);border-radius:6px;background:#000}
+#ed.noprev #edPrev{display:none}
+@media (max-width:900px){#edPrev,#ed .tabrow .prevchk{display:none}}
+@media (max-width:1250px){#ed .tb.top>b{display:none}}
+#edTransport{border-bottom:1px solid rgba(255,255,255,.07)}
+#ed #hudBot{position:static;background:none;padding:4px 10px;gap:6px 10px;pointer-events:auto}   /* the play controls live in the editor while it is open */
+#ed #hudBot #seek{min-width:120px}
+#ed #hudBot .t{min-width:36px}
+#ed .tb{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;padding:6px 10px;font-size:13px}
+#ed .tb label{color:#bbb;display:flex;align-items:center;gap:5px}
+#ed button{padding:3px 9px}
+#ed input[type=number]{width:80px;background:#222;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#edCv{display:block;flex:none;width:100%;height:444px;cursor:crosshair}
+#ed input[type=text]{width:170px;background:#222;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#ed .tb.top{gap:6px 9px;padding:5px 10px}
+#ed .bg{display:inline-flex;gap:3px}
+#ed .tabrow{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 12px;padding:5px 10px 0;border-bottom:1px solid var(--line);font-size:13px}
+#ed .tabrow>.sp{min-width:0}
+#ed .tabrow label{color:#bbb;display:flex;align-items:center;gap:5px;padding-bottom:3px}
+#ed .tabrow>button{margin-bottom:3px}
+#ed .tabs{display:flex;gap:2px}
+#ed .tabs button{background:transparent;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;color:#aaa;padding:5px 14px;margin-bottom:-1px}
+#ed .tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+#ed .tabs button.on{background:rgba(255,255,255,.1);border-color:var(--line);color:var(--acc);font-weight:600}
+#edPanes{flex:none;overflow-y:auto;overflow-x:hidden;background:rgba(255,255,255,.03)}   /* the same height on every tab; the height is set from the code */
+#ed.notools #edPanes,#ed.squeezed #edPanes{display:none}
+#ed .pane{background:transparent}
+#ed .tip{flex-basis:100%;color:#889;font-size:11px;margin-top:2px}
+#ed .edhelp{padding:0 10px 4px;font-size:12px;color:#aaa}
+#ed .edhelp summary{cursor:pointer;padding:3px 0}
+#ed .grp{display:inline-flex;flex-wrap:wrap;gap:5px 10px;align-items:center;padding:4px 10px 6px;border:1px solid rgba(255,255,255,.08);border-radius:8px;position:relative;margin-top:7px}
+#ed .gl{position:absolute;top:-8px;left:8px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;background:#15151d;padding:0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);white-space:nowrap}
+#ed .gl small{text-transform:none;letter-spacing:0;color:#889;font-size:10px}
+#ed .tb.pane-tb,#ed .pane .tb{padding:2px 10px 8px;gap:4px 14px}
+#edPal{display:inline-flex;flex-wrap:wrap;gap:3px}
+#edPal .chip{padding:1px 7px}
+#cueListD summary{cursor:pointer;color:#9ab;font-size:12px}
+#cueChips{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}
+#cueChips button{padding:1px 8px;font-size:11px;border-radius:12px;opacity:.45;display:inline-flex;align-items:center;gap:5px}
+#cueChips button.on{opacity:1}
+#cueChips i,#cueList i{width:9px;height:9px;border-radius:2px;flex:none;display:inline-block}
+#cueList{max-height:132px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+#cueList .cl{display:flex;align-items:center;gap:8px;text-align:left;padding:2px 8px;font-size:12px;border-radius:6px}
+#cueList .cl.sel{outline:2px solid #fff}
+#cueList .cl.in{outline:1px solid rgba(255,255,255,.7)}
+#cueList .cl .t{color:#9ab;min-width:150px}
+#cueList .cl .x{margin-left:auto;opacity:.6;padding:0 4px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:14px!important;font-size:12px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.sel{outline:2px solid #fff;background:rgba(255,255,255,.22)}
+.chip kbd{font-size:10px;padding:0 3px}
+#edInfo{color:#aaa;font-variant-numeric:tabular-nums;font-size:12px;padding-bottom:4px;white-space:nowrap}
+#edSave:not(:empty){font-size:12px;padding:1px 9px;margin-bottom:3px;border-radius:9px;border:1px solid rgba(120,220,120,.4);color:#7d7;white-space:nowrap}
+#edSave:not(:empty)::before{content:'\25CF  ';font-size:9px}
+#edSave[data-s="busy"]{color:#fc6;border-color:rgba(255,204,102,.4)}
+#edSave[data-s="bad"]{color:#f88;border-color:rgba(255,120,120,.5)}
+#edRec.on{background:#e53;border-color:#e53;color:#fff}
+#ed #ordPick{flex-wrap:nowrap;align-items:flex-start}
+#ordFind{flex:none;width:170px;display:flex;flex-direction:column;gap:5px}
+#ordList{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+#ed .ordT{flex:none;width:84px;padding:3px;display:flex;flex-direction:column;gap:2px;font-size:10px;overflow:hidden}
+#ed .ordT.sel{border-color:var(--acc)}
+.ordT .vthumb{width:76px;height:43px;cursor:pointer}
+.ordT>span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#ed button:disabled{opacity:.45;cursor:default}

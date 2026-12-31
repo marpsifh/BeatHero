@@ -1,0 +1,3 @@
+# keep every file byte for byte: the build decides the line endings
+* -text
+viewer.html linguist-generated=true

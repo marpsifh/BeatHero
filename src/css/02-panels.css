@@ -1,0 +1,29 @@
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:84vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;z-index:10;backdrop-filter:blur(8px);user-select:text}
+.panel.hidden{display:none}
+#expPanel input[type=number]{background:#222;border:1px solid var(--line);border-radius:6px;padding:4px 6px;color:#eee}
+#expPanel progress{accent-color:var(--acc);height:10px}
+.panel h2{margin:0 0 10px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.panel h3{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.row>label:first-child{min-width:130px;color:#ccc}
+.row input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
+.row output{min-width:54px;text-align:right;font-variant-numeric:tabular-nums;color:var(--acc)}
+select{background:#222;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+#songList{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+#songList div{padding:6px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#songList div:hover{background:rgba(255,255,255,.1)}
+#songList div.cur{color:var(--acc);background:rgba(255,207,51,.08)}
+#songList .grip{color:#789;cursor:grab;flex:none;letter-spacing:-2px;user-select:none}
+#songList div.dragging{opacity:.4}
+#songList div.dropA{box-shadow:inset 0 2px 0 var(--acc)}
+#songList div.dropB{box-shadow:inset 0 -2px 0 var(--acc)}
+#songList button.qb{flex:none;min-width:26px;padding:0 6px;font-size:12px}
+#songList button.qb.on{background:var(--acc);color:#000;border-color:var(--acc)}
+#queueBar{display:none;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0 8px;font-size:12px;color:#ccc}
+#queueBar .qchip{background:#1c1c24;border:1px solid var(--line);border-radius:12px;padding:1px 3px 1px 9px;display:inline-flex;gap:4px;align-items:center;max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bxList{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+#bxLog div{padding:1px 0}
+.hint{color:#999;font-size:12px;margin-top:8px}
+kbd{background:#333;border:1px solid #555;border-radius:4px;padding:0 5px;font-size:12px}
+.cnt{color:#aaa;min-width:70px}
+#expDice:disabled,#expSeed:disabled{opacity:.45;cursor:default}   /* a song with a fixed clip order does not use them */

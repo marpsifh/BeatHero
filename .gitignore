@@ -1,0 +1,5 @@
+# older versions kept locally
+*.backup.html
+/src_before_*/
+# fingerprint of the last local build
+/src/.last-build

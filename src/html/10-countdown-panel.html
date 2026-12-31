@@ -1,0 +1,45 @@
+<div id="cdPanel" class="panel hidden">
+  <h2>Countdown style <span><button id="cdMin" title="Shrink this panel to its title bar">Collapse</button><button data-close="cdPanel">Close</button></span></h2>
+  <div class="cdhead">
+    <div id="cdStyleSrc"></div>
+    <div class="row"><button id="cdMkDef2" title="Songs without their own countdown settings will start from this song's properties and style">Make this the default</button><button id="cdUseDef2" title="Drop this song's own settings and follow the default">Use the default</button></div>
+    <div class="row"><button id="cdLook">&#9654; Run a demo</button>
+      <label title="Hides the editor and interface so you can see the full video"><input type="checkbox" data-k="cdHideEd"> Hide the editor</label>
+      <label title="Loops a 3-2-1-0 when no song is playing"><input type="checkbox" data-k="cdDemoAuto"> Auto demo</label></div>
+  </div>
+  <div class="stabs" id="cdTabs">
+    <button data-ctab="num" class="on">Numbers</button>
+    <button data-ctab="col">Color</button>
+    <button data-ctab="pos">Position</button>
+    <button data-ctab="msg">Message</button>
+  </div>
+  <div class="cbody">
+    <div class="cpane" data-cpane="num">
+      <div class="row"><label>Font</label><select data-k="cdFont"><option value="sans">Sans</option><option value="impact">Impact</option><option value="mono">Monospace</option><option value="serif">Serif</option><option value="script">Script</option></select></div>
+      <div class="row"><label>Size</label><input type="range" data-k="cdSize" min="6" max="50" step="1"><output></output></div>
+      <div class="row"><label>Animation</label><select data-k="cdAnim"><option value="pop">Pop on each count</option><option value="shrink">Shrink</option><option value="fade">Fade</option><option value="none">None</option></select></div>
+    </div>
+    <div class="cpane" data-cpane="col" style="display:none">
+      <div class="row"><label>Color</label><input type="color" data-k="cdColor"></div>
+      <div class="row"><label>Color change</label><select data-k="cdGrad"><option value="off">None (one color)</option><option value="smooth">Gradual: blends over the whole count</option><option value="steps">One step of color per number</option></select></div>
+      <div class="row" data-show="cdGrad!off"><label>Ends at</label><input type="color" data-k="cdColor2" title="Color at 0"><span class="hint" style="margin:0">the color when the count reaches 0</span></div>
+      <div class="row" data-show="cdGrad!off"><label>Middle color</label><input type="checkbox" data-k="cdMid"><input type="color" data-k="cdColorMid" title="Color halfway through"></div>
+      <div class="row"><label>Text effect</label><select data-k="cdFxKind"><option value="none">None</option><option value="shadow">Drop shadow</option><option value="outline">Outline</option><option value="glow">Glow (follows the number color)</option></select>
+        <input type="color" data-k="cdFxColor" title="Outline / glow color"></div>
+    </div>
+    <div class="cpane" data-cpane="pos" style="display:none">
+      <div class="row"><label>Position</label><select data-k="cdPos"><option value="free">Free (vertical slider)</option><option value="marker">Above the beatbar's hit marker</option></select></div>
+      <div class="row" id="cdYRow" data-show="cdPos!marker"><label>Vertical position</label><input type="range" data-k="cdY" min="10" max="85" step="1"><output></output></div>
+      <div class="row"><label>Message position</label><select data-k="cdMsgSame"><option value="below">Below the number (above it at the marker)</option><option value="same">Same spot as the number</option></select></div>
+      <div class="hint sub">In the same spot, the message appears after the 0 has finished.</div>
+      <div class="hint sub">The dashed ring on the beat bar&rsquo;s 0 is set in Settings &rsaquo; Beatbar.</div>
+    </div>
+    <div class="cpane" data-cpane="msg" style="display:none">
+      <div class="row"><label>Size</label><input type="range" data-k="cdMsgSize" min="2" max="24" step="0.5"><output></output></div>
+      <div class="row"><label>Color</label><input type="color" data-k="cdMsgColor"></div>
+      <div class="row"><label>Animation</label><select data-k="cdMsgAnim"><option value="zoom">Zoom in</option><option value="slide">Slide up</option><option value="fade">Fade</option></select></div>
+      <div class="hint sub">The message text and how long it shows are set per song in the editor's Countdown tab.</div>
+    </div>
+  </div>
+</div>
+

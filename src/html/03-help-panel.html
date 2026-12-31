@@ -1,0 +1,243 @@
+<div id="helpPanel" class="panel hidden">
+  <h2>Help <span><button data-help="new" title="What has been added and fixed">What&rsquo;s new</button><button id="helpTour" title="Walk through the main parts of the app">&#9654; Take the tour</button><button data-close="helpPanel">Close</button></span></h2>
+  <div class="hsearch"><input type="text" id="helpQ" placeholder="&#128269; Search the help" autocomplete="off"></div>
+  <div class="hwrap">
+    <nav id="helpNav"></nav>
+    <div id="helpBody">
+      <section data-h="start" data-t="Quick start">
+        <h3>Quick start</h3>
+        <ol>
+          <li>Open the <b>Library</b> (<kbd>L</kbd>) and add your music with <i>Add music</i> and your video clips and photos with <i>Add videos / photos</i>. You can also drag files or folders onto the window.</li>
+          <li>Click a song to play it. The tempo and the beats are found automatically.</li>
+          <li>Videos start playing on their own, cut on the beat. The <b>beat bar</b> along the bottom shows every beat of the song gliding to the marker.</li>
+          <li>Open <b>Settings</b> (<kbd>S</kbd>) to choose how long clips play, the background, transitions, beat effects, the song title and a visualizer.</li>
+          <li>Open the <b>Editor</b> (<kbd>E</kbd>) to correct the beats and design the whole song: cuts, looks, a countdown and cues.</li>
+          <li>When it looks right, press <b>Export video</b> to render an MP4 you can upload.</li>
+        </ol>
+        <p>The interface hides itself a few seconds after a song starts. Move the mouse to bring it back, press <kbd>H</kbd> to hide it by hand and <kbd>F</kbd> for fullscreen.</p>
+      </section>
+      <section data-h="new" data-t="What&rsquo;s new">
+        <h3>What&rsquo;s new</h3>
+        <p id="appVer"><b>Version 2026.12.24</b></p>
+        <p>Everything so far, in short. Click a heading to fold or unfold it; the other topics of this help explain how things work.</p>
+
+        <details class="wn new"><summary>New</summary>
+        <ul>
+          <li><b>Clips on the beat:</b> your songs play with your own videos, cut on the beat. The tempo is found automatically.</li>
+          <li><b>Photos</b> work like video clips, and slowly pan and zoom.</li>
+          <li><b>Song editor:</b> correct the beats, then paint hit patterns, clip lengths, groups, looks, transitions and video speeds over bars, or over single beats with <kbd>Shift</kbd>. It has a live preview, and part of the song can loop while you work.</li>
+          <li><b>Cues:</b> messages, flashes, shakes, zooms, freezes, looks, transitions, backgrounds, clip sizes, clip sound, pictures, pinned clips and more. Select, copy or move several at once, and keep them as templates.</li>
+          <li><b>Countdown</b> that lands on a beat you choose, with a message and its own style.</li>
+          <li><b>Clip editor:</b> mark the beats inside a clip, by hand or automatically, so that they land on the song&rsquo;s beats. Parts of a clip can repeat.</li>
+          <li><b>Backgrounds:</b> black, the blurred clip, or your own pictures and videos, with gentle motion. A song can have its own.</li>
+          <li><b>Clip framing:</b> clips can be smaller than the screen and sit anywhere, with rounded corners, a border and a shadow.</li>
+          <li><b>Beat bar:</b> shapes, colors, motion, mirror mode, rings, counter, icons for coming cues, presets and your own saved looks. A song can have its own.</li>
+          <li><b>Song title:</b> choose its font, colors, place and timing, for all songs or just one.</li>
+          <li><b>Fixed clip order:</b> the clips of a song are picked once and kept, so that every playback and every exported video shows the same ones. The editor's new Clips lane shows them, and lets you swap two or choose another.</li>
+          <li><b>Logo:</b> your own picture over everything, in one of nine places.</li>
+          <li><b>Sound of the clips</b> can play along with the song, at a level you set for all clips, one clip or part of a song.</li>
+          <li><b>Library:</b> remembers your folders, shows previews, tags clips by folder and changes several clips at once. Songs can be ordered, queued and crossfaded.</li>
+          <li><b>Settings:</b> find a setting by typing, put any of them back to its default, and type exact values.</li>
+          <li><b>Export video:</b> makes an MP4 of one song, a part of it, or several songs in a row.</li>
+          <li><b>Backup</b> of all your work in one file, by hand or automatically to a folder you choose.</li>
+          <li><b>Help</b> and guided tours.</li>
+        </ul>
+        </details>
+
+        <details class="wn imp"><summary>Changed and improved</summary>
+        <ul>
+          <li><b>Beat detection</b> is better with live bands, fast songs and changing tempos. Songs you have played before keep their beats until you use <i>Re-detect</i>.</li>
+          <li><b>Song titles</b> keep a number at the start of the file name, so 50 Cent is shown in full, but so are track numbers.</li>
+          <li><b>Backup reminder:</b> the Library shows when you made the last backup, and reminds you after two weeks if something has changed.</li>
+          <li><b>Windows:</b> Settings sits at the side so you can see the picture, the Library is larger, both editors are tidier and fit small screens better, and the song editor&rsquo;s lanes are easier to tell apart, with bar lines through all of them.</li>
+          <li><b>Moved settings:</b> the audio/visual offset and the unit for cue lengths are now under <i>Timing &amp; audio</i>.</li>
+          <li><b>Backgrounds:</b> the old <i>Image</i> choice is now part of <i>Video or picture file</i>, and <i>Blur</i> says that it is only for the blurred clip.</li>
+          <li><b>Lengths in beats:</b> new cues and countdown messages are measured in beats instead of seconds. Older ones are unchanged.</li>
+          <li><b>Pictures</b> in folders you added earlier now show up as photos, unless the folder holds music.</li>
+          <li><b>Clip sound</b> is silent when a clip plays much faster or slower than normal, unless you choose <i>Keep it when warped</i>.</li>
+        </ul>
+        </details>
+
+        <details class="wn fix"><summary>Fixed</summary>
+        <ul>
+          <li><b>Saving:</b> clip marks, a fixed clip order and last-minute changes are no longer lost, two open tabs no longer overwrite each other&rsquo;s settings and looks, <i>Re-detect</i> keeps your patterns and hits, and backups include your song order.</li>
+          <li><b>Undo:</b> every change in the song editor has its own step.</li>
+          <li><b>Song editor:</b> what you painted, your cues and deleted hits stay right when the beat grid moves. Clicks and drags land where they should, typed values stay with their cue, and cues stay inside the song.</li>
+          <li><b>Clip editor:</b> the arrows step one frame again, in and out points work in any order, and keys pressed while dragging a mark do no harm.</li>
+          <li><b>Playback:</b> a clip with beat marks no longer stands still before the first beat, one failed read no longer rules out a clip, transitions no longer hide each other or drop the look of the clip that leaves, clips stay on the beat where the video speed changes, and clip sound no longer clicks when it loops.</li>
+          <li><b>Library:</b> a file or folder that cannot be read no longer stops the rest, added files show up right away, removing the song that is playing goes on with the next one, and big lists scroll smoothly.</li>
+          <li><b>Keyboard:</b> shortcuts work again after choosing a color or a dropdown, and do nothing behind this window.</li>
+          <li><b>Countdown and title:</b> <i>Play it</i> no longer silences the song, titles with a dot are shown whole, and long titles and messages use the full width.</li>
+          <li><b>Exported videos</b> match the screen more closely, in picture and sound. The app is locked while it renders, a wrong start or end time is corrected, and anything missing from the video is named at the end.</li>
+        </ul>
+        </details>
+      </section>
+      <section data-h="library" data-t="The library">
+        <h3>The library</h3>
+        <p>The Library has three tabs: <b>Songs</b>, <b>Videos &amp; photos</b> and <b>Sources &amp; storage</b>. The Find box filters whichever list you are looking at (by name, folder or tag).</p>
+        <ul>
+          <li><b>Folders are remembered.</b> In Chrome and Edge the app remembers the folders you add and loads them again next time. If the browser asks again for permission, press <i>Reload all</i> on the Sources tab.</li>
+          <li><b>Photos.</b> <i>Add videos / photos</i> also takes JPG, PNG, WebP, GIF (first frame), BMP and AVIF pictures; iPhone HEIC photos cannot be read, so convert them to JPG first. A photo is picked, tagged, grouped, pinned and cut like a video, but has no sound and no beat map. <i>Include pictures</i> on the Videos &amp; photos tab lists and shows them or leaves them out; <i>Only clips with marks</i> does not affect them. Pictures that come with music are taken to be album art and skipped: everything in a folder added with <i>Add music</i>, pictures next to songs (in a dropped folder, also those in sub-folders of a folder of songs), files named like <i>cover</i> or <i>folder</i>, and a picture with the same name as a video beside it. Picking the picture files themselves always adds them.</li>
+          <li><b>Folder tags.</b> A video inside a sub-folder is tagged with the folder name (switch this off with <i>Tag clips by folder</i>). Tags are <b>groups</b>: sections of a song can be limited to a group.</li>
+          <li><b>Per-clip settings.</b> Each video is one line. <i>Settings</i> on the line (or a click on the name) shows how many beats it plays when picked at random, the volume of its own sound and its own tags; in a wide window these are in the line itself. <i>Edit map</i> marks where the beats are in the clip.</li>
+          <li><b>Several clips at once.</b> Tick clips (or the box on a folder's line), then use the bar that appears to add or take off tags, set how long they play or their sound, or remove them. <i>Select all shown</i> ticks everything the Find box currently shows.</li>
+          <li><b>Big lists.</b> <i>Fold all</i> closes every folder. Long lists draw more rows as you scroll. <kbd>Ctrl</kbd>+click on a song plays it without closing the window, <kbd>/</kbd> jumps to the Find box, and <kbd>Esc</kbd> there clears it.</li>
+          <li><b>Previews.</b> Each clip has a small picture. Hover it to scrub through the clip, click it to play it. Pictures are saved in the browser (see Sources &amp; storage).</li>
+          <li><b>Only clips with marks</b> lists and plays just the videos that have a usable beat map; pictures are not affected. <b>Include pictures</b>, beside it, takes pictures in or out (with no video loaded they are shown either way).</li>
+          <li>The &#10005; button removes an item from the list. Its saved beat map is kept.</li>
+          <li><b>Order and queue.</b> Songs are listed by folder and name, or choose <i>My order</i> and drag the rows by their handle (the order is remembered). The <b>+</b> on a song puts it in the play queue: queued songs play first, in order, even with Shuffle on.</li>
+          <li><b>Crossfade.</b> Set a number of seconds next to Shuffle and the next song starts that long before the current one ends, the two overlapping. It follows the queue and the shuffle, and works while playing (not in exported videos).</li>
+          <li><b>Automatic backup.</b> Under Backup on the Sources tab, <i>Choose folder</i> once: from then on a copy of your work and settings is saved there shortly after you change something, or when you go to another tab or minimize the window, but not while a video is being exported. There is one file per day, and the last 10 are kept; other files in the folder are never touched. After a restart Chrome may want your permission for the folder again: the click that reopens your library asks for it, and until then the Library says that the backup is paused. Bring a file back with <i>Import</i>. (Not in browsers that cannot save to a folder.)</li>
+          <li><b>Back up by hand</b> with <i>Export all</i> under Backup on the Sources tab: one file with all beat maps (including cues, countdowns and per-song looks) and, if ticked, your settings, default styles and custom song order. Bring it back with <i>Import</i>, also on another browser or computer. Pictures kept in the browser (the logo, those of Picture cues, a stored background), the background files and the remembered folders are not included. Which ones your songs use is, so add them again under the same names. Your work is stored only in this browser until you do this: clearing the browser&rsquo;s site data deletes it. The Library reminds you when there are changes and the last backup is more than two weeks old.</li>
+        </ul>
+      </section>
+      <section data-h="play" data-t="Playing and the beat bar">
+        <h3>Playing and the beat bar</h3>
+        <p>Videos are cut on the beats of the song. With no video beat map a clip simply plays at normal speed, from a random point (or from its beginning, with <i>Random start point</i> off). Clips that have a beat map are sped up or slowed down slightly so their marks land on the song's beats.</p>
+        <p>The beat bar shows the song's beats as circles moving toward the marker. Big yellow circles start a bar, small ones are the other beats, and the purple ones are hits from the hit pattern. Size, height and look-ahead are in Settings &rsaquo; Beatbar. The same tab lets you restyle it: pick a shape (circle, ring, square, diamond, arrow, star, hexagon, bar, heart) and color for each kind of beat, change the hit marker, glow, outline, line and shade, give each kind its own size, use a symbol (an emoji or letter) or a picture of your own as the indicator, make them spin, pulse or wobble as they approach, let the marker and louder beats react to the music, or start from a preset such as Neon, Hearts or Notes. The look is used in exported videos too. A song can have its own look (&ldquo;This song only&rdquo; at the top of the tab); the others use the default look. You can also move the beat bar: a vertical strip at the left or right edge, or rings that close in on a marker in the middle of the picture.</p>
+        <p><b>Audio/visual offset</b> (Settings &rsaquo; Timing &amp; audio) shifts the visuals if the beats seem to arrive before or after you hear them.</p>
+        <p><b>Next clip</b> (<kbd>V</kbd>) switches to another clip on the next beat (not in a song with a fixed clip order).</p>
+      </section>
+      <section data-h="settings" data-t="Settings">
+        <h3>Settings</h3>
+        <ul>
+          <li><b>Video:</b> the default clip length for the whole song, random start point, how clips fit the screen, the size, position and frame of the clips, the background behind them (black, blurred copy, or a video or picture file) and how it moves, how photos move, and the transition between clips.</li>
+          <li><b>Effects &amp; title:</b> a zoom pulse or flash on each hit, a logo that is always on screen (any of nine places, its size and opacity), the song title card (font, size, color, text effect, any of nine places or a spot of your own, when it appears, how long it stays or the whole song, whether it comes back at the end, and its fade; a song can have its own look and text), and an audio visualizer.</li>
+          <li><b>Beatbar:</b> a live preview that stays in view while you scroll, the layout, mirror mode (beats from both ends meeting at a point you choose), the beat bar's size, look-ahead and position, bar lines, a bar/beat counter, trails and hit effects, the shape and color of the beat indicators and of the hit marker, glow, outline, line and shade (with presets), and presets and your own saved looks. More ways to shape it: what a beat does when it hits, a steady, speeding-up or slowing-down approach, beats that look smaller or fainter far away, arc, wave or bounce paths, colors that follow the loudness, cycle through the song or follow the painted Look or Group, a glass or dark panel, dotted lines, beat ticks, a next-hit ring, icons for coming cues, counter font, size and position, and a glow at the screen edges. Save your own looks under <b>My looks</b>, and share them as a file.</li>
+          <li><b>Timing &amp; audio:</b> quick tempo controls for the current song, the audio/visual offset, the unit for new cue lengths, how video beat maps speed clips up or down, and the sound of the clips.</li>
+          <li><b>Shortcuts:</b> every key.</li>
+        </ul>
+        <p><b>Finding and resetting:</b> type in the box at the top (or press <kbd>/</kbd>) to list matching settings from every tab. The &#8634; next to a setting you changed puts it back, as does double-clicking a slider, and <i>Reset this tab</i> does it for a whole tab (the slowest and fastest clip speed are never reset). Click the number next to a slider to type an exact value. The button next to the box moves the window to the right, the left or the middle.</p>
+        <p>Some settings are hidden while the one they depend on is off (for example the visualizer's height while it is off).</p>
+      </section>
+      <section data-h="editor" data-t="The beat map editor">
+        <h3>The beat map editor</h3>
+        <p>Open it with <b>Editor</b> or <kbd>E</kbd> while a song is loaded. The timeline shows lanes (each one has its name at its right edge); click a lane and the matching tab opens above it. A yellow edge marks the lanes of the open tab. Rest the mouse on a block or a cue to read its full name and the bars it covers. <b>Tools</b> hides or shows the tab controls, <b>Preview</b> a small live picture of the video, and the play controls and seek bar are at the top of the editor. Everything is saved automatically for this song, and <b>Undo</b>/<b>Redo</b> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd>) cover all of it.</p>
+        <p><b>Top bar:</b> zoom (also <kbd>Ctrl</kbd>+wheel), <i>Follow playhead</i>, and <b>Snap</b>: whatever you place snaps to a beat or a fraction of one. <b>Loop</b> repeats a part of the song without a gap while you work: Shift+drag on the ruler or waveform (it snaps to bars), press Loop to loop the bar at the playhead, or set the ends with <i>A</i> and <i>B</i>. It stops when you close the editor.</p>
+        <p><b>Moving with the keyboard:</b> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> step the playhead by your Snap setting (one beat when Snap is off), and with <kbd>Shift</kbd> to the previous or next bar start.</p>
+        <h4>&#9835; Beat grid</h4>
+        <ul>
+          <li><b>Tempo:</b> BPM, the first beat, beats per bar. <i>Steady grid</i> replaces a wobbly detected grid with a perfectly regular one. <i>Downbeat here</i> makes the beat nearest the playhead the start of a bar.</li>
+          <li><b>Taps:</b> a click sound on the beats or hits to check the grid by ear, and <i>Record taps</i> (press <kbd>Enter</kbd> while the song plays to drop hits).</li>
+          <li><b>Hit pattern:</b> paint patterns (keys <kbd>1</kbd>&ndash;<kbd>0</kbd>) on the Pattern lane: drag for whole bars, <kbd>Shift</kbd>+drag for single beats. Bar start, Backbeat, Half-time and Syncopated are shaped around a bar, so a single beat shows only its share of them, which can be nothing. Hits show on the Hit lane and in the beat bar, and drive the beat effects. Click the Hit lane to add or remove single hits.</li>
+          <li>On the Beat lane, drag a tick to move a beat (hold <kbd>Shift</kbd> to move all later beats too); double-click makes a bar start.</li>
+        </ul>
+        <h4>&#9986; Cuts &amp; look</h4>
+        <ul>
+          <li><b>Painting:</b> on the Cuts, Groups, Looks, Transitions and Video speed lanes a drag covers whole bars, and <kbd>Shift</kbd>+drag single beats. Right-drag clears, the same way.</li>
+          <li><b>Cut length:</b> choose a length and drag over bars on the Cuts lane to say how long each clip plays there. <i>Auto-arrange cuts</i> fills the lane from the song's energy (slow cuts in quiet parts, fast in loud ones).</li>
+          <li><b>Groups:</b> paint a group over bars so only clips with that tag play there. <b>Looks:</b> paint a color look or a mirror over bars.</li>
+          <li><b>Transitions:</b> paint a transition on the Transitions lane to change how every cut in those bars changes over. A Transition cue placed inside the painted bars wins over the paint from the cue on (and goes on after the bars, as a Transition cue does). A Transition cue placed before the bars does not, so the paint still shows.</li>
+          <li><b>Video speed:</b> paint a speed (&frac12;&times;, 2&times;&hellip;) over bars on the Video speed lane. There, clips with a beat map follow a beat of their own, so they play faster or slower than the beat bar, and cuts follow it too (a cut length of 4 means 4 of its beats). The beat bar keeps the song's beats, and the speed is still limited by the Slowest and Fastest speed in Settings. Clips without a map just cut on the lane's beats. A speed painted on a few beats only (no whole bar) does not cut: the same clip speeds up or slows down for those beats, and the cuts stay where they were. If that would leave the video's beats between the song's (1.5&times; on one beat, say), the clip is cut where the painted beats end (a pinned clip is not: it stays between the beats until it ends). A clip set to land on the beat bar's hits follows the beats instead while it runs across such a short change. A clip already near the Fastest speed cannot play all of a short burst. Pinned clips follow it too, also when they run across the edge of a section. A lane cut never comes closer than half a clip after the previous cut (for example after pressing Next clip). Right-click clears it.</li>
+          <li><b>Whole song:</b> pick the transition, background, clip size and position used for this song.</li>
+        </ul>
+        <h4>&#9638; Clips</h4>
+        <ul>
+          <li><b>Fixed clip order:</b> normally the clips are picked again each time a song plays, and for each export. Tick this and they are picked once: the song keeps the same clips at the same cuts, with the same starting points and transitions, on screen and in exported videos. The list is saved with the song and moves along when you change the beats; new cuts get a clip of their own. Pinned clips and painted groups still decide where they apply (a clip you chose yourself stays in a painted group). If a clip is not loaded, another one stands in until it is back. Untick and tick again for a new selection (Undo brings the old one back).</li>
+          <li><b>The Clips lane</b> then shows which clip plays at each cut. Click a cut to select it: its clip can be chosen from the list above, also by typing a part of a name or a tag. Drag a cut onto another one to swap their clips, right-click it for another clip at random, double-click it to go there. Only the cuts you touch change, and <b>Undo</b> takes back each step. While paused, the screen shows the clip that is planned at the playhead.</li>
+          <li><b>Marks:</b> a white edge is a clip you chose, a dashed red frame a stand-in for a clip that is not loaded, a pin a Pinned clip cue (change that one in the Cues tab).</li>
+          <li>Where clips play through to their end, and for clips with a length of their own, a new choice can move the cuts after it; their clips keep their order.</li>
+        </ul>
+        <h4>&#9201; Countdown and &#10022; Cues</h4>
+        <p>See the next two topics.</p>
+      </section>
+      <section data-h="countdown" data-t="Countdown">
+        <h3>Countdown</h3>
+        <p>A countdown lands on 0 exactly on a beat you choose. Turn it on in the editor's Countdown tab, then click or drag on the Countdown lane to put the 0 on a beat (right-click switches it off).</p>
+        <ul>
+          <li><b>Counting:</b> in beats (the numbers follow the beats), in seconds (not tied to the beats) or as a running timer; how many numbers; one per beat, every 2 beats or every bar; whether to show the 0.</li>
+          <li><b>Message at 0:</b> text that appears when the count ends, and how long it stays.</li>
+          <li><b>Style:</b> the <i>Style&hellip;</i> button opens the Countdown style panel: font, size, colors (with a color change as the count runs down), outline or glow, animation and position. The editor hides while that panel is open so you can see the whole picture (switch this off in the panel). Drag the panel by its title bar to move it; double-click the title to put it back.</li>
+          <li><b>Make default / Use default:</b> style and settings are saved per song; <i>Make default</i> makes the current ones the starting point for every song that has none of its own.</li>
+        </ul>
+      </section>
+      <section data-h="cues" data-t="Cues">
+        <h3>Cues</h3>
+        <p>Cues are one-off events placed on the Cues lane. Choose a type in the Cues tab and click <i>+ At playhead</i> or click the lane. Drag to move, right-click or <kbd>Delete</kbd> to remove. Every cue snaps like everything else, down to fractions of a beat.</p>
+        <ul>
+          <li><b>Message:</b> text on screen, with its own font, size, color, effect, animation (bounce, drop, typewriter, one word per beat, pulse&hellip;), position (top, middle, bottom or with the countdown message) and CAPS. Anything left on Default follows the Countdown style panel.</li>
+          <li><b>Flash</b> and <b>Strobe</b> (flashes in time with the beats, 4 per beat down to every 2 beats).</li>
+          <li><b>Shake</b> and <b>Zoom punch</b> move the picture; they combine with the beat pulse.</li>
+          <li><b>Freeze</b> holds the clip&rsquo;s picture still while the song, the beat bar, messages and effects carry on. The clip goes on underneath, so afterwards it is where it would have been, still on the beat. Cuts inside a freeze are not seen, and the clip&rsquo;s own sound is silent. Two freezes in a row hold two different pictures.</li>
+          <li><b>Color tint</b> washes the picture in a color. <b>Look</b> applies a color look for a short time.</li>
+          <li><b>Black out</b> fades to black and back.</li>
+          <li><b>Picture</b> shows a picture over everything else, even over a Black out, fading in and out. It does not move with the clips. Pick one you have added before or click <i>Add&hellip;</i>, then set its size, place and fade. Adding a picture with the same name again replaces the old one everywhere. For one that is always there, use the <i>Logo</i> under Settings &rsaquo; Effects &amp; title.</li>
+          <li><b>Clip audio</b> turns the sound of the video clips themselves up or down from that point on (a level in %, reached over the fade time), until the next Clip audio cue. Before the first one the level from Settings plays (0 = silent). In the Library each clip has its own sound level, and the song can be lowered while a clip is heard. The exported video has the same mix. A clip that is sped up or slowed by more than about a sixth is muted unless <i>Keep it when warped</i> is on (the pitch follows the speed).</li>
+          <li><b>Transition</b> sets how clips change (fade, zoom, slide&hellip;, or none) from that point on, until the next Transition cue; tick <i>only a cut on this beat</i> to change it for a single cut. Without any, the song's or Settings' transition is used.</li>
+          <li><b>Several cues, copy and templates:</b> Ctrl or Shift + click adds a cue to the selection and Shift + drag over empty space boxes a stretch. Dragging moves them all, Delete removes them all. <i>Copy</i>, <i>Paste</i> (at the playhead, with the same spacing) and <i>Duplicate</i> (one bar later, or after the whole group) work on the selection, also with Ctrl+C, Ctrl+V and Ctrl+D. <i>Save selection</i> keeps a cue or a group as a template that you can add at the playhead later.</li>
+          <li><b>Lengths in beats:</b> a cue's length (and the countdown message's) is in beats by default, so it follows the tempo; switch the unit next to the number, or set what new cues use in Settings. Cues that overlap stack in rows in the lane; <i>All cues</i> in the Cues tab lists them all.</li>
+          <li><b>Force a cut</b> changes clip on that beat (or between beats).</li>
+          <li><b>Background</b> changes what shows behind the clips from that point on, until the next Background cue: black, the blurred clip, one of your background files or pictures, or <i>The song&rsquo;s own</i> to go back. Choose a transition and how many beats it takes, and tick <i>hide the clips</i> to let the background play alone. You only see a background where the clips do not cover the screen: make <i>Clip size</i> smaller under Settings &rsaquo; Video, or hide the clips. Set the song&rsquo;s own background on the <i>Cuts &amp; look</i> tab. A background video starts when its cue does, loops and is silent. If a file is not loaded, the song&rsquo;s background shows instead.</li>
+          <li><b>Clip size</b> changes how big the clips are and where they sit from that point on, until the next Clip size cue, gliding there over the beats you choose. <i>The song&rsquo;s own</i> goes back to the size or position set for the song (or in Settings). The border, shadow and rounded corners come from Settings &rsaquo; Video and show while a clip is smaller than the screen.</li>
+          <li><b>Countdown</b> is an extra countdown at that place. <b>Pinned clip</b> plays a chosen clip (or a random clip of a group) for a number of beats, looping it if it is shorter.</li>
+        </ul>
+      </section>
+      <section data-h="video" data-t="Video beat maps">
+        <h3>Video beat maps</h3>
+        <p>A video beat map tells the app which moments in a clip are beats, such as a footstep or a drum hit. With at least <b>3 marks</b>, the clip is played faster or slower so its marks land on the song's beats. Open it with <b>Map this clip</b> (<kbd>B</kbd>, for the clip on screen) or <i>Edit map</i> in the Library.</p>
+        <ul>
+          <li><b>Marks:</b> press <kbd>M</kbd> or <kbd>Enter</kbd> at the playhead, or click the Marks lane; drag a mark to move it, right-click to delete it. Step frame by frame with <kbd>&larr;</kbd> <kbd>&rarr;</kbd> (Shift = 10 frames).</li>
+          <li><b>Adjusting marks:</b> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> jump to the mark before or after and select it. <kbd>,</kbd> <kbd>.</kbd> nudge the selected mark one frame earlier or later, and with <kbd>Shift</kbd> they move every mark, for marks that are all a little early or late. A mark moved past either end of the clip is removed, and Undo brings it back. Holding a key counts as one Undo step.</li>
+          <li><b>Next unmapped</b> (top bar) goes to the next video with fewer than 3 marks.</li>
+          <li><b>Repeats:</b> to make a part of the clip play several times before the clip goes on (for example one jump that is timed to the beat), select the mark where it starts and press <i>Repeat selected mark &rarr; next</i>, or Shift+drag from one mark to another on the Marks lane for a longer part. Each repeat is listed in the Repeats strip under the video: change the two marks or how many times it plays (the total, so 4 plays the part four times), or remove it. <i>Preview repeats</i> plays them in this editor. In the song every repeat uses the beats that the marks use, so a repeated part keeps landing on the beat. A repeat only shows while the clip's play window reaches it: with <i>Random start</i> on, or a short play length, the clip may begin after it or be cut before it. To see it every time, turn off Random start, give the clip a longer <i>plays N beats</i> in the Library, or use a Pinned clip cue that starts at the jump.</li>
+          <li><b>Automatic marks:</b> press the <i>Automatic marks</i> button to show these tools (it remembers if you left them open). <i>Detect from audio</i> finds the beats in the clip's own sound and shows its waveform; <i>Generate regular marks</i> lays a regular grid from a BPM and a first mark. Both replace the marks you have, and Undo brings them back.</li>
+          <li><b>Zoom:</b> the Zoom buttons under the video (or <kbd>Ctrl</kbd> + wheel) zoom the timeline, <i>Fit</i> shows the whole clip, and a thin bar at the bottom of the timeline shows which part you are looking at. Middle-drag or <kbd>Alt</kbd>+drag moves along the clip.</li>
+          <li><b>In and out points</b> (<kbd>I</kbd> / <kbd>O</kbd>) limit the part of the clip that can be used. If the new one leaves nothing between them, the older one is removed.</li>
+          <li><b>Marks land on</b> chooses whether marks follow every song beat or only the pattern hits.</li>
+          <li>How strongly clips may be sped up or slowed down is in Settings &rsaquo; Timing &amp; audio.</li>
+        </ul>
+      </section>
+      <section data-h="export" data-t="Exporting a video">
+        <h3>Exporting a video</h3>
+        <p><b>Export video</b> renders the song and its clips into an MP4 (H.264 + AAC) in 1080p or 720p at 30 or 60 fps. Everything you see in the player is drawn into the picture (clips, background, looks, transitions, beat effects, cues, countdown, title, logo, visualizer and beat bar), but not the buttons or the editor.</p>
+        <ul>
+          <li><b>Part:</b> the whole song, or a range. <i>10 s test from playhead</i> is a quick way to check the look.</li>
+          <li><b>Several songs:</b> open <i>Render several songs in a row</i>, tick the songs and press the button. In Chrome or Edge you pick one folder and every video is saved there (a number is added if a file with that name exists). Each song gets its own clip choice, and the part setting is ignored: whole songs are rendered.</li>
+          <li><b>Clip choice:</b> a number that decides which random clips are picked. The same number gives the same video again; <i>New</i> rolls another selection. Not used for a song with a fixed clip order.</li>
+          <li>It renders frame by frame, so the time it takes depends on your computer. Keep the tab in front and the song stops while it works; until it is done, only the Export window can be used. Chrome and Edge let you pick where the file is saved.</li>
+        </ul>
+      </section>
+      <section data-h="keys" data-t="Keyboard shortcuts">
+        <h3>Keyboard shortcuts</h3>
+        <div class="keys">
+          <span><kbd>Space</kbd></span><span>play / pause</span>
+          <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd></span><span>seek 5 seconds (editor: step by Snap, Shift = by bar; clip editor: one frame, Shift = 10)</span>
+          <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd></span><span>previous / next mark (clip editor)</span>
+          <span><kbd>,</kbd> <kbd>.</kbd></span><span>nudge the selected mark, Shift = move all marks (clip editor)</span>
+          <span><kbd>N</kbd> <kbd>P</kbd></span><span>next / previous song</span>
+          <span><kbd>V</kbd></span><span>next clip</span>
+          <span><kbd>L</kbd> <kbd>S</kbd></span><span>library / settings</span>
+          <span><kbd>E</kbd></span><span>beat map editor</span>
+          <span><kbd>B</kbd></span><span>video beat map of the clip on screen</span>
+          <span><kbd>H</kbd> <kbd>F</kbd></span><span>hide the interface / fullscreen</span>
+          <span><kbd>?</kbd> <kbd>F1</kbd></span><span>this help</span>
+          <span><kbd>/</kbd></span><span>jump to the Find box of the Library or Settings</span>
+          <span><kbd>Esc</kbd></span><span>close panels and the editor</span>
+          <span><kbd>T</kbd></span><span>tap tempo</span>
+          <span><kbd>[</kbd> <kbd>]</kbd></span><span>move the grid earlier / later</span>
+          <span><kbd>D</kbd></span><span>shift the downbeat</span>
+          <span><kbd>1</kbd>&ndash;<kbd>0</kbd></span><span>choose a hit pattern (editor)</span>
+          <span><kbd>Enter</kbd></span><span>put a hit on the beat while recording (editor), mark at the playhead, like <kbd>M</kbd> (clip editor)</span>
+          <span><kbd>Delete</kbd></span><span>delete the selected cue (Cues tab) or mark (clip editor)</span>
+          <span><kbd>I</kbd> <kbd>O</kbd></span><span>set the in / out point (clip editor)</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span><span>undo / redo (editors)</span>
+          <span><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd> / <kbd>A</kbd></span><span>copy, paste, duplicate, select all cues (Cues tab)</span>
+        </div>
+      </section>
+      <section data-h="tips" data-t="Tips and troubleshooting">
+        <h3>Tips and troubleshooting</h3>
+        <ul>
+          <li><b>The beats feel off.</b> Open the editor and use <i>Steady grid</i>, nudge the BPM, or drag beats on the Beat lane. Turn on the <i>Click</i> sound to check by ear. The audio/visual offset in Settings fixes a constant delay.</li>
+          <li><b>A slow song is counted at double speed.</b> Use <i>&divide;2</i> under Settings &rsaquo; Timing &amp; audio. <i>Re-detect</i> in the same place analyzes the song again.</li>
+          <li><b>The song title starts with the track number.</b> Type the title you want for that song under Settings &rsaquo; Effects &amp; title.</li>
+          <li><b>A video will not play.</b> The browser can only play formats it can decode (MP4 with H.264 or WebM). Such clips show &ldquo;cannot play&rdquo; in the Library and are skipped.</li>
+          <li><b>Clips are huge or slow to start.</b> Short-GOP, 1080p H.264 clips are quickest to load and cut.</li>
+          <li><b>Your work disappeared.</b> Maps and settings are saved in this browser. Switch on the automatic backup (Library &rsaquo; Sources &amp; storage), or use <i>Export all</i> with <i>Include my settings</i>, especially before clearing the browser's data.</li>
+          <li><b>The app is open in two tabs.</b> Settings, looks and templates are shared at once, but work on a song in one tab only: the last tab that saves it wins.</li>
+          <li><b>I want to see the tour again.</b> Press <i>Take the tour</i> at the top of this panel.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+

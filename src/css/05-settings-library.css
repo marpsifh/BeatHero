@@ -1,0 +1,132 @@
+#setPanel{width:min(680px,94vw);height:min(600px,86vh);max-height:86vh;padding:0;overflow:hidden}
+#setPanel:not(.hidden){display:flex;flex-direction:column}
+#setPanel h2{padding:14px 20px 8px;margin:0}
+.panel h2 button{font-size:13px}
+#setPanel .stabs{display:flex;flex-wrap:wrap;gap:2px;padding:0 14px;border-bottom:1px solid var(--line)}
+#setPanel .stabs button{background:transparent;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;color:#aaa;padding:6px 12px;margin-bottom:-1px}
+#setPanel .stabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+#setPanel .stabs button.on{background:rgba(255,255,255,.1);border-color:var(--line);color:var(--acc);font-weight:600}
+#setPanel .sbody{flex:1;overflow:auto;padding:4px 20px 16px}
+#setPanel h3{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:3px}
+#setPanel .hint.sub{margin:-2px 0 6px}
+#setPanel .row>label:first-child{min-width:150px}
+#setPanel .keys{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;color:#ccc}
+#vidList{margin-top:8px;max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;container:vl/inline-size}
+#vidList>div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+#vidList .n{flex:1 1 160px;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vidList .vr .n{cursor:pointer}
+#vidList .ok{color:#7d7;font-size:12px;white-space:nowrap}
+#vidList .vthumb{width:72px;height:41px}
+#vidList .vsel{flex:none}
+#vidList .atag{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+#vidList .vsum{color:#fc8;font-size:11px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vidList .vsum:empty{display:none}
+#vidList .vctl{display:none;order:9;flex:1 0 100%;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:2px 0 3px 30px}   /* the settings of a clip: on a line of their own when the row is open */
+#vidList .vr.open .vctl{display:flex}
+#vidList .vopen{font-size:12px;padding:1px 9px}
+#vidList .vr.open .vopen{background:rgba(255,207,51,.15);border-color:var(--acc)}
+#vidList input.tags{width:150px;background:#222;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+#vidList .gh input{margin-right:8px;vertical-align:middle}
+#vidList .more,#songList .more{color:#889;font-size:12px;justify-content:center}
+@container vl (min-width:960px){   /* a wide list has room for the settings in the row itself */
+  #vidList .vctl{display:flex;order:0;flex:none;padding:0}
+  #vidList .vopen,#vidList .vsum{display:none}
+}
+#vBulk{display:none;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 10px;margin-bottom:6px;border:1px solid rgba(255,207,51,.4);background:rgba(255,207,51,.07);border-radius:8px;font-size:13px}
+#vBulk b{color:var(--acc)}
+#vBulk label{display:flex;align-items:center;gap:5px;color:#ccc}
+#vBulk input[type=text]{width:150px;background:#222;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+#vBulk .sp{flex:1}
+#songList .nowp{color:var(--acc);font-size:11px;flex:none;align-self:center}
+#libPanel[data-lt="src"] #libQ,#libPanel[data-lt="src"] #keepInfo[data-kind="warn"]{display:none}
+#songList .sdur{flex:none;color:#889;font-size:12px;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+#libQ{flex:1;min-width:160px;background:#222;border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+#libPanel{width:min(1200px,94vw);height:90vh;max-height:90vh;padding:0;overflow:hidden}   /* as big as the window allows, so a long list shows many rows */
+#libPanel:not(.hidden){display:flex;flex-direction:column}
+#libPanel h2{padding:14px 20px 8px;margin:0}
+#libPanel .libbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:0 20px 10px}
+#libPanel .lg{display:inline-flex;gap:6px;align-items:center}
+#libPanel .lg .cap{color:#bbb;margin-right:2px}
+#libPanel #keepInfo{margin:0 20px 8px;color:#f9a}
+#libPanel #keepInfo:empty{display:none}
+#libPanel #bkNote{margin:0 20px 8px}
+#libPanel #bkNote button{padding:1px 8px;font-size:12px;margin-left:6px}
+#libPanel[data-lt="src"] #bkNote{display:none}
+#libPanel .stabs{display:flex;flex-wrap:wrap;gap:2px;padding:0 14px;border-bottom:1px solid var(--line)}
+#libPanel .stabs button{background:transparent;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;color:#aaa;padding:6px 14px;margin-bottom:-1px}
+#libPanel .stabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+#libPanel .stabs button.on{background:rgba(255,255,255,.1);border-color:var(--line);color:var(--acc);font-weight:600}
+#libPanel .tc{font-weight:400;font-size:11px;color:#9ab;margin-left:3px}
+#libPanel .lbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 20px 14px}
+#libPanel .lpane{flex:1;min-height:0;flex-direction:column;display:flex;overflow:auto}
+#libPanel .lpane[style*="none"]{display:none!important}
+#libPanel .ltool{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-bottom:6px}
+#libPanel .ltool label{display:flex;align-items:center;gap:5px;color:#ccc}
+#libPanel .ltool .sp{flex:1}
+#libPanel .ltool .acts{display:flex;gap:8px;margin-left:auto}
+#libPanel .ltool .cnt{min-width:0;color:#9cf}
+#libPanel #songList,#libPanel #vidList{flex:1;min-height:0;max-height:none;margin-top:0}
+#libPanel h3{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:3px}
+#libPanel h3:first-child{margin-top:4px}
+#libPanel .hint.sub{margin:-2px 0 6px}
+.vthumb{width:96px;height:54px;flex:none;border-radius:6px;background:#111 center/cover no-repeat;border:1px solid var(--line);cursor:zoom-in;position:relative;overflow:hidden}
+.vthumb.none::after,.vthumb:not(.has)::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:200% 100%;animation:thsh 1.3s linear infinite}
+.vthumb.none::after{content:'no preview';animation:none;background:none;display:flex;align-items:center;justify-content:center;font-size:10px;color:#777}
+.vthumb .td{position:absolute;right:2px;bottom:2px;font-size:10px;background:rgba(0,0,0,.72);padding:0 4px;border-radius:3px;color:#ddd}
+@keyframes thsh{from{background-position:200% 0}to{background-position:-200% 0}}
+#bbPrev{width:100%;max-width:480px;height:auto;border:1px solid var(--line);border-radius:8px;display:block;margin:4px 0 8px;background:#0b0b10}
+.bbpre{display:flex;flex-wrap:wrap;gap:5px}
+.bbpre button{padding:3px 9px}
+#libPanel button.danger{color:#f88;border-color:rgba(255,120,120,.45)}
+#libPanel button.danger:hover{background:rgba(229,51,51,.25);color:#fff}
+
+/* ---- Settings window: find row, folding groups, pinned preview, reset, docking */
+#setPanel h2{gap:8px}
+#setPanel h2 input[type=search]{flex:1;min-width:0;background:#222;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:#eee;font-size:13px}
+#npT1,#npT2{flex:1 1 150px;min-width:0;background:#222;border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:#eee}
+#setPanel .sres{display:none;margin:0;padding:0 20px 6px}
+#setPanel.searching .sres{display:block}
+#setPanel .stabs button i{font-style:normal}
+#setPanel.searching .stabs,#setPanel.searching .sfoot,#setPanel.searching .bbpin{display:none!important}
+#setPanel.searching .spane{display:block!important}
+#setPanel.searching .spane.sx,#setPanel .sx{display:none!important}
+#setPanel .krow{display:contents}
+#setPanel .slab{display:none;margin:14px 0 0;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.07);color:#ccc;font-size:12px;font-weight:600;width:max-content}
+#setPanel.searching .slab{display:block}
+#setPanel h3[data-g]{cursor:pointer;user-select:none;outline-offset:2px}
+#setPanel h3[data-g]::before{content:"\25BE";display:inline-block;width:1.1em;color:#889}
+#setPanel h3[data-g].shut::before{content:"\25B8"}
+#setPanel .sgb.shut{display:none}
+#setPanel.searching .row.sdep{display:flex!important;opacity:.45}
+#setPanel.searching h3[data-g]:not(.sx){display:block!important}
+#setPanel.searching h3[data-g].shut::before{content:"\25BE"}
+#setPanel.searching .sgb.shut{display:block}
+#setPanel .bbpin{position:sticky;top:-4px;z-index:3;background:#101016;margin:0 -20px;padding:6px 20px 6px;border-bottom:1px solid var(--line)}
+#setPanel .bbpin{display:flex;gap:12px;align-items:center}
+#setPanel .bbpin #bbPrev{width:300px;max-width:62%;margin:0;flex:none}
+#setPanel .bbedit{font-size:12px;color:#9aa;flex:1}
+#setPanel .bbedit.own{color:var(--acc)}
+#setPanel .spane .row{position:relative}
+#setPanel .rst{visibility:hidden;position:absolute;left:-19px;top:50%;transform:translateY(-50%);margin:0;padding:0;width:18px;min-width:0;height:22px;border-radius:5px;font-size:14px;line-height:20px;color:var(--acc);background:rgba(255,255,255,.06)}
+#setPanel .row>.hint[style*="margin:0 0 0 auto"]{text-align:right}
+#setPanel output{cursor:text;border-bottom:1px dotted transparent}
+#setPanel output:hover{border-bottom-color:var(--acc)}
+#setPanel output .numin{width:68px;background:#222;border:1px solid var(--acc);border-radius:5px;color:#eee;padding:1px 4px;text-align:right}
+#setPanel .sfoot{display:flex;gap:8px;align-items:center;padding:8px 20px;border-top:1px solid var(--line)}
+#setPanel .sfoot .hint{margin:0}
+#setPanel .sfoot button{font-size:12px}
+@media (max-width:620px){
+  #setPanel .stabs button{white-space:nowrap;padding:6px 9px;font-size:12px}
+  #setPanel .stabs button i{display:none}
+  #setPanel .row>label:first-child{min-width:120px}
+}
+/* docked at one side of the screen (wide, tall windows only): the picture and the beat bar stay visible */
+@media (min-width:1000px) and (min-height:620px){
+  #setPanel[data-dock="right"],#setPanel[data-dock="left"]{top:56px;bottom:calc(var(--bb) + 56px);height:auto;min-height:min(420px,calc(100vh - 68px));max-height:none;width:min(450px,38vw);transform:none}
+  #setPanel[data-dock="right"]{left:auto;right:12px}
+  #setPanel[data-dock="left"]{left:12px;right:auto}
+  #setPanel[data-dock] .row>label:first-child{min-width:128px}
+  #setPanel[data-dock="right"] .stabs button,#setPanel[data-dock="left"] .stabs button{white-space:nowrap;padding:6px 9px;font-size:12px}
+  #setPanel[data-dock="right"] .stabs button i,#setPanel[data-dock="left"] .stabs button i{display:none}
+}
+@media (max-width:999px),(max-height:619px){#setDock{display:none}}   /* small windows always show it in the middle */
