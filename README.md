@@ -1,4 +1,4 @@
-# Beat Viewer
+# BeatHero
 
 Plays your songs with your own videos and photos, cut on the beat, and exports the result as an MP4.
 

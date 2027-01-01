@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Beat Viewer</title>
+<title>BeatHero</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bb:120px;--fit:cover;--acc:#ffcf33;--acc2:#3fe0ff;--panel:rgba(16,16,22,.94);--line:rgba(255,255,255,.14)}
@@ -439,7 +439,7 @@ body.cdfull #hud,body.cdfull #hud *{pointer-events:none!important}
 </head>
 <body>
 <div id="stage"><div id="bgStage"></div><div id="clips"><video id="vA" muted playsinline preload="auto"></video><video id="vB" muted playsinline preload="auto"></video><canvas id="pA" class="photo"></canvas><canvas id="pB" class="photo"></canvas><canvas id="hold" class="photo"></canvas></div><div id="ghostBox"><canvas id="ghost"></canvas></div><div id="clipFrame"></div></div>
-<div id="empty"><h1>Beat Viewer</h1><div>Open <b>Library</b> and choose a music folder and a folder of videos or photos, or drop files here.</div>
+<div id="empty"><h1>BeatHero</h1><div>Open <b>Library</b> and choose a music folder and a folder of videos or photos, or drop files here.</div>
   <div id="restoreBox" style="display:none;margin-top:18px"><button id="bRestore" class="big"></button></div></div>
 <div id="cueBlack"></div>
 <canvas id="viz"></canvas>
@@ -497,7 +497,7 @@ body.cdfull #hud,body.cdfull #hud *{pointer-events:none!important}
       </section>
       <section data-h="new" data-t="What&rsquo;s new">
         <h3>What&rsquo;s new</h3>
-        <p id="appVer"><b>Version 2026.12.24</b></p>
+        <p id="appVer"><b>Version 2027.01.01</b></p>
         <p>Everything so far, in short. Click a heading to fold or unfold it; the other topics of this help explain how things work.</p>
 
         <details class="wn new"><summary>New</summary>
@@ -525,6 +525,7 @@ body.cdfull #hud,body.cdfull #hud *{pointer-events:none!important}
 
         <details class="wn imp"><summary>Changed and improved</summary>
         <ul>
+          <li><b>Name:</b> Beat Viewer is now called BeatHero. Your saved work and older backups keep working.</li>
           <li><b>Beat detection</b> is better with live bands, fast songs and changing tempos. Songs you have played before keep their beats until you use <i>Re-detect</i>.</li>
           <li><b>Song titles</b> keep a number at the start of the file name, so 50 Cent is shown in full, but so are track numbers.</li>
           <li><b>Backup reminder:</b> the Library shows when you made the last backup, and reminds you after two weeks if something has changed.</li>
@@ -3389,7 +3390,7 @@ function exportMaps() {
     const withSet = $('expWithSet').checked; let doc;
     try { doc = await bkDoc(withSet); } catch (e) { $('mapsInfo').textContent = 'Nothing was exported: ' + e.message + '.'; return; }
     if (!doc.n && !withSet) { $('mapsInfo').textContent = 'Nothing to export yet.'; return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(doc.blob); a.download = 'beatviewer-maps.json';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(doc.blob); a.download = 'beathero-maps.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('mapsInfo').textContent = 'Exported ' + doc.n + ' maps' + (withSet ? ' and your settings.' : '.');
     done(); bkSync();
@@ -3399,7 +3400,7 @@ async function importMaps(file) {
   if (EXP.busy || EXP.batch) { $('mapsInfo').textContent = 'Wait for the video export to finish before importing.'; return; }
   let data;
   try { data = JSON.parse(await file.text()); } catch (e) { $('mapsInfo').textContent = 'That is not a valid JSON file.'; return; }
-  if (!data || data.app !== 'beatviewer' || !data.maps || typeof data.maps !== 'object') { $('mapsInfo').textContent = 'Not a Beat Viewer maps file.'; return; }
+  if (!data || data.app !== 'beatviewer' || !data.maps || typeof data.maps !== 'object') { $('mapsInfo').textContent = 'Not a BeatHero maps file.'; return; }
   const items = [];   // sanitize first, then look at what would be overwritten
   let bad = 0;
   for (const k of Object.keys(data.maps)) {
@@ -3476,7 +3477,7 @@ async function abPermit(ask) {   // read the remembered folder; ask: a click let
   return p === 'granted';
 }
 async function abName(dir) {   // today's file; one of that name that was not made here (another browser, say) is left alone
-  const d = new Date(), base = 'beatviewer-backup-' + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
+  const d = new Date(), base = 'beathero-backup-' + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
   for (let i = 1; ; i++) {
     const n = base + (i > 1 ? ' (' + i + ')' : '') + '.json';
     if (AB.rec.made.includes(n)) return n;
@@ -4314,7 +4315,7 @@ async function playSong(i, fromHistory, opts) {   // opts: {cross: seconds} an a
   const pre = PRE && PRE.song === song ? PRE : null, cross = opts.cross && pre && pre.ready && A.playing && A.buf ? opts.cross : 0, t0 = A.ctx.currentTime;
   if (cross) A.beginTail(cross);
   flushSave(); A.stopAll(!!cross); setMap(null); V.pause(); V.nextCutTime = null; V.nextCutBeat = -1; V.nextCutPos = -1; V.onSeek();   // onSeek: plans and the prepared next clip belong to the old song
-  $('title').textContent = song.name; document.title = song.name + ' · Beat Viewer'; $('empty').style.display = 'none';
+  $('title').textContent = song.name; document.title = song.name + ' · BeatHero'; $('empty').style.display = 'none';
   if (!cross) setMsg('Loading “' + song.name + '”…'); updatePlayBtn();
   let buf = null, m = null;
   if (pre && !pre.failed) { if (!pre.ready && pre.p) { await pre.p; if (tok !== loadTok) return; } if (pre.ready) { buf = pre.buf; m = pre.m; } }
@@ -4339,7 +4340,7 @@ function unloadSong() {   // back to the empty start screen
   ++loadTok; flushSave(); A.stopAll(); setMap(null); V.pause(); V.nextCutTime = null; V.nextCutBeat = -1; V.nextCutPos = -1; V.onSeek();
   V.els.forEach((el) => el.classList.remove('on')); V.started = false;
   curFile = null; curSong = -1; history = []; QUEUE.length = 0; PRE = null; NEXT = null; AFTER = null;
-  $('title').textContent = ''; document.title = 'Beat Viewer'; $('empty').style.display = ''; setMsg(''); updatePlayBtn();
+  $('title').textContent = ''; document.title = 'BeatHero'; $('empty').style.display = ''; setMsg(''); updatePlayBtn();
   $('clipTxt').textContent = ''; $('seek').value = 0; $('tCur').textContent = '0:00'; $('tDur').textContent = '0:00';
   expSongChanged();
 }
@@ -5548,7 +5549,7 @@ $('helpTour').onclick = () => { $('helpPanel').classList.add('hidden'); tourStar
 
 const TOURS = {
   main: [
-    { t: 'Welcome to Beat Viewer', x: 'It plays your music while your video clips are cut and synced to the beat, with a beat bar like a rhythm game. This short tour shows the main parts. You can leave at any time with Skip or <kbd>Esc</kbd>.' },
+    { t: 'Welcome to BeatHero', x: 'It plays your music while your video clips are cut and synced to the beat, with a beat bar like a rhythm game. This short tour shows the main parts. You can leave at any time with Skip or <kbd>Esc</kbd>.' },
     { sel: '#bLib', t: '1. Add your music and videos', x: 'Open the Library and use <b>Add music</b> and <b>Add videos / photos</b> to load folders or files (or just drag them onto the window). Folders are remembered, and files in sub-folders are tagged with the folder name.' },
     { sel: '#hudBot', t: '2. Play a song', x: 'Click a song in the Library to start it. The tempo is found by itself and the videos are cut on the beat. <kbd>Space</kbd> plays or pauses, and the beat bar below shows every beat arriving.' },
     { sel: '#bSet', t: '3. Settings', x: 'How long clips play, backgrounds, transitions, beat effects, the song title, a visualizer and the beat bar look.' },
@@ -9094,7 +9095,7 @@ $('expSave').onclick = () => { if (EXP.last) expDownload(EXP.last.blob, EXP.last
 const TABS = { wait: [], told: false };
 function tabNote() {   // said once, when nothing else is being said
   if (TABS.told) return; TABS.told = true;
-  const t = 'Beat Viewer is open in another tab too. Work on a song in one of them only: the last tab that saves it wins.';
+  const t = 'BeatHero is open in another tab too. Work on a song in one of them only: the last tab that saves it wins.';
   const say = () => { if ($('msg').textContent) { setTimeout(say, 1000); return; } setMsg(t); setTimeout(() => { if ($('msg').textContent === t) setMsg(''); }, 9000); };
   setTimeout(say, 1200);
 }

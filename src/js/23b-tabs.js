@@ -5,7 +5,7 @@
 const TABS = { wait: [], told: false };
 function tabNote() {   // said once, when nothing else is being said
   if (TABS.told) return; TABS.told = true;
-  const t = 'Beat Viewer is open in another tab too. Work on a song in one of them only: the last tab that saves it wins.';
+  const t = 'BeatHero is open in another tab too. Work on a song in one of them only: the last tab that saves it wins.';
   const say = () => { if ($('msg').textContent) { setTimeout(say, 1000); return; } setMsg(t); setTimeout(() => { if ($('msg').textContent === t) setMsg(''); }, 9000); };
   setTimeout(say, 1200);
 }

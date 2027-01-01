@@ -21,7 +21,7 @@ const FOLDER = () => {
   window.idle = async () => { await T.sleep(20); await BK.job; await T.sleep(20); };
   window.later = async (ms) => { AB.touch -= ms; AB.saved -= ms; AB.tried -= ms; abTick(false); await idle(); };   // as if so much time had passed
   window.note = () => { show('libPanel'); bkSync(); return $('bkNote').style.display === 'none' ? '' : $('bkTxt').textContent + ' [' + $('bkGo').textContent + ']'; };
-  window.today = (() => { const d = new Date(), p = (x) => String(x).padStart(2, '0'); return 'beatviewer-backup-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+  window.today = (() => { const d = new Date(), p = (x) => String(x).padStart(2, '0'); return 'beathero-backup-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
 };
 
 module.exports = Object.assign([

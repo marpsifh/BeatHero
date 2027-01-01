@@ -19,7 +19,7 @@ async function abPermit(ask) {   // read the remembered folder; ask: a click let
   return p === 'granted';
 }
 async function abName(dir) {   // today's file; one of that name that was not made here (another browser, say) is left alone
-  const d = new Date(), base = 'beatviewer-backup-' + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
+  const d = new Date(), base = 'beathero-backup-' + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
   for (let i = 1; ; i++) {
     const n = base + (i > 1 ? ' (' + i + ')' : '') + '.json';
     if (AB.rec.made.includes(n)) return n;

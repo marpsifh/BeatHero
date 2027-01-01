@@ -1,4 +1,4 @@
-# Beat Viewer source
+# BeatHero source
 
 `viewer.html` (one folder up) is the app. It is **built** from the files here; do not edit it by hand.
 
@@ -79,6 +79,7 @@ message for unusable files. Each check also fails on any error the app reports.
 
 - The built file is saved with CRLF line endings, as before. The source files may use either.
 - Keep the user's warp-speed limits as they are: the defaults `warpMin` / `warpMax` in `js/02-settings.js` and the slider limits in `html/11-settings-panel.html`.
+- **Old name:** the app was called Beat Viewer. The storage keys (`beatviewer.*`), the database name, the folder picker ids and `"app":"beatviewer"` in backups keep the old name on purpose: renaming them would lose people's saved work and refuse their backups.
 - **Version:** the release date, written once, in the `appVer` line at the top of What's new (`html/03-help-panel.html`). Change it by hand for each release (a second one on the same day: add `.2`).
 - **Edit `src/`, not `viewer.html`.** The build refuses to overwrite a `viewer.html` that was changed by hand since the last build (it keeps a fingerprint in `src/.last-build`); `node build.js --force` overrides that and discards the hand edits.
 - Backups of older single-file versions (`viewer_before_*.backup.html`) and source copies (`src_before_*`) stay in the local folder; git ignores them.

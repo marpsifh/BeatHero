@@ -202,7 +202,7 @@ function exportMaps() {
     const withSet = $('expWithSet').checked; let doc;
     try { doc = await bkDoc(withSet); } catch (e) { $('mapsInfo').textContent = 'Nothing was exported: ' + e.message + '.'; return; }
     if (!doc.n && !withSet) { $('mapsInfo').textContent = 'Nothing to export yet.'; return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(doc.blob); a.download = 'beatviewer-maps.json';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(doc.blob); a.download = 'beathero-maps.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('mapsInfo').textContent = 'Exported ' + doc.n + ' maps' + (withSet ? ' and your settings.' : '.');
     done(); bkSync();
@@ -212,7 +212,7 @@ async function importMaps(file) {
   if (EXP.busy || EXP.batch) { $('mapsInfo').textContent = 'Wait for the video export to finish before importing.'; return; }
   let data;
   try { data = JSON.parse(await file.text()); } catch (e) { $('mapsInfo').textContent = 'That is not a valid JSON file.'; return; }
-  if (!data || data.app !== 'beatviewer' || !data.maps || typeof data.maps !== 'object') { $('mapsInfo').textContent = 'Not a Beat Viewer maps file.'; return; }
+  if (!data || data.app !== 'beatviewer' || !data.maps || typeof data.maps !== 'object') { $('mapsInfo').textContent = 'Not a BeatHero maps file.'; return; }
   const items = [];   // sanitize first, then look at what would be overwritten
   let bad = 0;
   for (const k of Object.keys(data.maps)) {

@@ -43,7 +43,7 @@ $('helpTour').onclick = () => { $('helpPanel').classList.add('hidden'); tourStar
 
 const TOURS = {
   main: [
-    { t: 'Welcome to Beat Viewer', x: 'It plays your music while your video clips are cut and synced to the beat, with a beat bar like a rhythm game. This short tour shows the main parts. You can leave at any time with Skip or <kbd>Esc</kbd>.' },
+    { t: 'Welcome to BeatHero', x: 'It plays your music while your video clips are cut and synced to the beat, with a beat bar like a rhythm game. This short tour shows the main parts. You can leave at any time with Skip or <kbd>Esc</kbd>.' },
     { sel: '#bLib', t: '1. Add your music and videos', x: 'Open the Library and use <b>Add music</b> and <b>Add videos / photos</b> to load folders or files (or just drag them onto the window). Folders are remembered, and files in sub-folders are tagged with the folder name.' },
     { sel: '#hudBot', t: '2. Play a song', x: 'Click a song in the Library to start it. The tempo is found by itself and the videos are cut on the beat. <kbd>Space</kbd> plays or pauses, and the beat bar below shows every beat arriving.' },
     { sel: '#bSet', t: '3. Settings', x: 'How long clips play, backgrounds, transitions, beat effects, the song title, a visualizer and the beat bar look.' },

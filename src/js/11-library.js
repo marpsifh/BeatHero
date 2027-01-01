@@ -759,7 +759,7 @@ async function playSong(i, fromHistory, opts) {   // opts: {cross: seconds} an a
   const pre = PRE && PRE.song === song ? PRE : null, cross = opts.cross && pre && pre.ready && A.playing && A.buf ? opts.cross : 0, t0 = A.ctx.currentTime;
   if (cross) A.beginTail(cross);
   flushSave(); A.stopAll(!!cross); setMap(null); V.pause(); V.nextCutTime = null; V.nextCutBeat = -1; V.nextCutPos = -1; V.onSeek();   // onSeek: plans and the prepared next clip belong to the old song
-  $('title').textContent = song.name; document.title = song.name + ' · Beat Viewer'; $('empty').style.display = 'none';
+  $('title').textContent = song.name; document.title = song.name + ' · BeatHero'; $('empty').style.display = 'none';
   if (!cross) setMsg('Loading “' + song.name + '”…'); updatePlayBtn();
   let buf = null, m = null;
   if (pre && !pre.failed) { if (!pre.ready && pre.p) { await pre.p; if (tok !== loadTok) return; } if (pre.ready) { buf = pre.buf; m = pre.m; } }
@@ -784,7 +784,7 @@ function unloadSong() {   // back to the empty start screen
   ++loadTok; flushSave(); A.stopAll(); setMap(null); V.pause(); V.nextCutTime = null; V.nextCutBeat = -1; V.nextCutPos = -1; V.onSeek();
   V.els.forEach((el) => el.classList.remove('on')); V.started = false;
   curFile = null; curSong = -1; history = []; QUEUE.length = 0; PRE = null; NEXT = null; AFTER = null;
-  $('title').textContent = ''; document.title = 'Beat Viewer'; $('empty').style.display = ''; setMsg(''); updatePlayBtn();
+  $('title').textContent = ''; document.title = 'BeatHero'; $('empty').style.display = ''; setMsg(''); updatePlayBtn();
   $('clipTxt').textContent = ''; $('seek').value = 0; $('tCur').textContent = '0:00'; $('tDur').textContent = '0:00';
   expSongChanged();
 }
